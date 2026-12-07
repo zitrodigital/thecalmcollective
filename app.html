@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1D331B" />
+  <meta name="description" content="CALMIGO — A private, offline-capable companion for emotional awareness, reflection, and gentle wellness." />
+  <link rel="manifest" href="manifest.json" />
+  <title>CALMIGO | Your Friend in Finding Calm</title>
+  <style>
+    :root {
+      --cream: #f7f5ef;
+      --paper: #fffefa;
+      --sage: #1D331B;
+      --sage-dark: #1D331B;
+      --sage-pale: #e8ede6;
+      --ink: #1D331B;
+      --muted: #556154;
+      --line: #e5e6de;
+      --sand: #eee6d9;
+      --alert-bg: #fdf6f4;
+      --alert-border: #e5c6be;
+      --alert-ink: #7d3c2e;
+      --shadow: 0 12px 36px rgba(29, 51, 27, 0.07);
+      --radius: 20px;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 92px;
+    }
+
+    h1, h2, h3, .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.025em; margin-top: 0; color: #1D331B; }
+    p { margin-top: 0; color: var(--muted); }
+    button, input, textarea, select { font: inherit; }
+
+    /* App Shell */
+    .app-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(247, 245, 239, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 720px; margin: 0 auto; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1D331B; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid #1D331B;
+      display: grid; place-items: center; color: #1D331B; flex-shrink: 0;
+    }
+    .brand-title strong { display: block; font-size: 0.95rem; letter-spacing: -0.01em; color: #1D331B; }
+    .brand-title small { display: block; font-size: 0.68rem; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+
+    .pill-btn {
+      border: 1px solid var(--line); background: var(--paper); color: #1D331B;
+      border-radius: 999px; padding: 7px 13px; font-size: 0.76rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .pill-btn:hover { background: var(--sage-pale); }
+    .pill-btn.support { border-color: var(--alert-border); background: var(--alert-bg); color: var(--alert-ink); }
+    .pill-btn.danger { border-color: var(--alert-border); color: var(--alert-ink); }
+    .pill-btn.danger:hover { background: var(--alert-bg); }
+
+    .main-wrap { max-width: 720px; margin: 0 auto; padding: 22px 18px 28px; }
+    .view { display: none; animation: fadeIn 0.25s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: #1D331B; margin-bottom: 8px;
+    }
+    .eyebrow::before { content: ""; width: 18px; height: 1px; background: #1D331B; }
+
+    .card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .card.soft { background: var(--sage-pale); border-color: #d6e0d4; box-shadow: none; }
+    .card.sand { background: var(--sand); border-color: #e0d5c3; box-shadow: none; }
+
+    .btn-primary {
+      background: #1D331B; color: #fff; border: 0; border-radius: 999px;
+      padding: 12px 22px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-primary:hover { background: #142412; }
+    .btn-secondary {
+      background: transparent; color: #1D331B; border: 1px solid #1D331B;
+      border-radius: 999px; padding: 10px 18px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-secondary:hover { background: var(--sage-pale); }
+
+    /* Weather Selector */
+    .weather-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 14px 0;
+    }
+    .weather-btn {
+      border: 1px solid var(--line); background: var(--cream); border-radius: 16px;
+      padding: 12px 6px; text-align: center; cursor: pointer; transition: all 0.2s;
+    }
+    .weather-btn .emoji { font-size: 1.45rem; display: block; margin-bottom: 4px; }
+    .weather-btn .label { font-size: 0.72rem; font-weight: 650; color: #1D331B; display: block; }
+    .weather-btn .sub { font-size: 0.62rem; color: var(--muted); display: block; line-height: 1.2; margin-top: 2px; }
+    .weather-btn.selected {
+      background: #1D331B; border-color: #1D331B; color: #fff; transform: translateY(-2px);
+    }
+    .weather-btn.selected .label, .weather-btn.selected .sub { color: #fff; }
+
+    /* Journal Modes & Inputs */
+    .mode-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .mode-pill {
+      border: 1px solid var(--line); background: var(--cream); color: var(--muted);
+      border-radius: 999px; padding: 7px 14px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .mode-pill.active { background: #1D331B; color: #fff; border-color: #1D331B; }
+
+    label.field-label { display: block; font-size: 0.78rem; font-weight: 650; color: #1D331B; margin-bottom: 6px; }
+    textarea, input[type="text"] {
+      width: 100%; border: 1px solid #d5d9cf; border-radius: 14px; background: var(--cream);
+      padding: 12px 14px; color: #1D331B; font-size: 0.92rem; line-height: 1.6;
+      margin-bottom: 12px; resize: vertical;
+    }
+    textarea:focus, input[type="text"]:focus { outline: 2px solid #1D331B; background: #fff; }
+
+    .emotion-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tag-btn {
+      border: 1px solid #d7ddd4; background: var(--paper); color: var(--muted);
+      border-radius: 999px; padding: 5px 12px; font-size: 0.75rem; cursor: pointer;
+    }
+    .tag-btn.active { background: var(--sage-pale); border-color: #1D331B; color: #1D331B; font-weight: 650; }
+
+    .entry-item {
+      border-top: 1px solid var(--line); padding: 16px 0;
+    }
+    .entry-item:first-child { border-top: 0; padding-top: 4px; }
+    .entry-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 0.74rem; color: var(--muted); margin-bottom: 6px;
+    }
+    .entry-meta strong { color: #1D331B; }
+    .entry-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .badge {
+      display: inline-block; background: var(--sage-pale); color: #1D331B;
+      padding: 2px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 650;
+    }
+
+    /* Inline Edit Box */
+    .edit-box {
+      background: var(--cream); border: 1px solid #1D331B; border-radius: 16px;
+      padding: 14px; margin-top: 8px;
+    }
+    .edit-box textarea { background: #fff; margin-bottom: 10px; }
+    .edit-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+    .edit-tags .tag-btn { padding: 4px 10px; font-size: 0.7rem; }
+
+    /* Backup Quick Bar */
+    .backup-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 12px 14px; margin-top: 14px; border-radius: 14px;
+      background: var(--cream); border: 1px dashed #1D331B;
+    }
+    .backup-strip small { font-size: 0.74rem; color: var(--muted); }
+    .backup-strip small strong { color: #1D331B; }
+    .backup-strip-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* Weather History Strip */
+    .history-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 12px; }
+    .day-box {
+      background: var(--cream); border: 1px solid var(--line); border-radius: 12px;
+      padding: 8px 4px; text-align: center;
+    }
+    .day-box small { display: block; font-size: 0.62rem; color: var(--muted); }
+    .day-box span { font-size: 1.25rem; display: block; margin-top: 2px; }
+
+    /* Calm Moments & Breathing Circle */
+    .breath-stage {
+      text-align: center; padding: 26px 16px; background: var(--sage-pale);
+      border-radius: 22px; margin: 14px 0;
+    }
+    .breath-circle {
+      width: 132px; height: 132px; border-radius: 50%; margin: 0 auto 16px;
+      background: #1D331B; color: #fff; display: grid; place-items: center;
+      font-family: var(--serif); font-size: 1.15rem;
+      transition: transform 4s ease-in-out, background 1s ease;
+      box-shadow: 0 14px 35px rgba(29, 51, 27, 0.25);
+    }
+    .breath-circle.expand { transform: scale(1.24); background: #2c4a29; }
+    .breath-circle.hold { transform: scale(1.24); background: #1D331B; }
+    .breath-circle.shrink { transform: scale(0.95); background: #142412; }
+
+    /* Quiet Stories */
+    .story-block { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .story-block:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+    .story-block h4 {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: #1D331B; margin: 0 0 6px;
+    }
+
+    /* Gentle Footer Reminder */
+    .gentle-footer {
+      text-align: center; margin-top: 28px; padding: 18px 12px;
+      border-top: 1px solid var(--line);
+    }
+    .gentle-footer p.serif { font-size: 1.12rem; color: #1D331B; margin-bottom: 6px; }
+    .gentle-footer small { display: block; font-size: 0.72rem; color: var(--muted); max-width: 520px; margin: 0 auto; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 25;
+      background: rgba(255, 254, 250, 0.96); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    }
+    .nav-tabs {
+      max-width: 720px; margin: 0 auto; display: flex; justify-content: space-around; gap: 4px;
+    }
+    .tab-btn {
+      flex: 1; border: 0; background: transparent; color: var(--muted);
+      padding: 6px 4px; border-radius: 14px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 0.68rem; font-weight: 600;
+    }
+    .tab-btn svg { width: 20px; height: 20px; }
+    .tab-btn.active { color: #1D331B; background: var(--sage-pale); font-weight: 700; }
+    .tab-btn.hidden { display: none; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50; background: rgba(29, 51, 27, 0.55);
+      display: none; place-items: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      background: var(--paper); border-radius: 24px; max-width: 520px; width: 100%;
+      padding: 24px; max-height: 88vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.2);
+    }
+
+    /* Gentle Toast Notification */
+    .toast {
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(10px);
+      background: #1D331B; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 500; opacity: 0; pointer-events: none; z-index: 60;
+      transition: opacity 0.25s ease, transform 0.25s ease; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 520px) {
+      .weather-grid { grid-template-columns: repeat(3, 1fr); }
+      .history-grid { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" title="Back to TheCalmCollectivePH">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+            <path d="M19.5 4.5C11 4.7 5.3 7.2 5.3 13.1c0 3.2 2.1 5.1 4.8 5.1 5.8 0 8.9-6.1 9.4-13.7Z"/>
+            <path d="M3.5 21c2.8-5.2 6.5-8.4 11.2-11"/>
+          </svg>
+        </span>
+        <span class="brand-title">
+          <strong>CALMIGO</strong>
+          <small id="offline-status">Private &amp; Local • Offline Ready</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="pill-btn support" id="open-support-btn" type="button">Urgent Support</button>
+        <button class="pill-btn" id="open-settings-btn" type="button">Settings</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- SECTION A: MY JOURNAL -->
+    <section class="view active" id="view-journal">
+      <span class="eyebrow">My Quiet Journal</span>
+      <h1 style="font-size: 2rem; margin-bottom: 6px;">A safe page to pause and be honest.</h1>
+      <p style="font-size: 0.9rem;">Everything you write stays privately on this device. No scores, no streaks, no judgment.</p>
+
+      <!-- Daily Reflection Prompt Card -->
+      <div class="card soft">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;">
+          <span class="badge">Today's Gentle Prompt</span>
+          <button class="pill-btn" id="new-prompt-btn" type="button" style="padding:4px 10px; font-size:0.7rem;">Another prompt</button>
+        </div>
+        <p class="serif" id="daily-prompt-text" style="font-size:1.2rem; color:#1D331B; margin-bottom:10px;">
+          What has been weighing on your mind today?
+        </p>
+        <button class="btn-secondary" id="use-prompt-btn" type="button" style="padding:7px 14px; font-size:0.78rem;">Write with this prompt</button>
+      </div>
+
+      <!-- Journal Entry Composer -->
+      <div class="card">
+        <div class="mode-pills" id="journal-modes">
+          <button type="button" class="mode-pill active" data-mode="Daily Journal">Daily Journal</button>
+          <button type="button" class="mode-pill" data-mode="Gratitude Journal">3 Gratitudes</button>
+          <button type="button" class="mode-pill" data-mode="Thought Reflection">Thought Reflection</button>
+          <button type="button" class="mode-pill" data-mode="Private Note">Private Note</button>
+        </div>
+
+        <label class="field-label">What emotions are present right now? (Optional)</label>
+        <div class="emotion-tags" id="emotion-tags">
+          <button type="button" class="tag-btn" data-emotion="Grateful">Grateful</button>
+          <button type="button" class="tag-btn" data-emotion="Peaceful">Peaceful</button>
+          <button type="button" class="tag-btn" data-emotion="Tired">Tired</button>
+          <button type="button" class="tag-btn" data-emotion="Anxious">Anxious</button>
+          <button type="button" class="tag-btn" data-emotion="Overwhelmed">Overwhelmed</button>
+          <button type="button" class="tag-btn" data-emotion="Sad">Sad</button>
+          <button type="button" class="tag-btn" data-emotion="Hopeful">Hopeful</button>
+          <button type="button" class="tag-btn" data-emotion="Uncertain">Uncertain</button>
+        </div>
+
+        <!-- Standard Free Write / Prompt / Private Note -->
+        <div id="composer-standard">
+          <label class="field-label" id="standard-label">Free writing — let your thoughts land gently</label>
+          <textarea id="journal-text" rows="5" placeholder="Take your time. Write whatever feels true right now..."></textarea>
+        </div>
+
+        <!-- Gratitude 3 Things -->
+        <div id="composer-gratitude" style="display:none;">
+          <label class="field-label">Three small or quiet things you're grateful for today:</label>
+          <input type="text" id="gratitude-1" placeholder="1. Something simple that helped today..." />
+          <input type="text" id="gratitude-2" placeholder="2. Someone or something you appreciate..." />
+          <input type="text" id="gratitude-3" placeholder="3. A quiet moment of grace or rest..." />
+        </div>
+
+        <!-- Thought Reflection (Event -> Thought -> Feeling) -->
+        <div id="composer-thought" style="display:none;">
+          <label class="field-label">1. What happened?</label>
+          <textarea id="thought-event" rows="2" placeholder="Describe the moment gently, without judging yourself..."></textarea>
+          <label class="field-label">2. What did I think?</label>
+          <textarea id="thought-mind" rows="2" placeholder="What story or thought ran through your mind?"></textarea>
+          <label class="field-label">3. What did I feel?</label>
+          <textarea id="thought-feel" rows="2" placeholder="What emotions came up in your body or heart?"></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:6px;">
+          <small style="color:var(--muted); font-size:0.74rem;">Stored locally in your browser.</small>
+          <button type="button" class="btn-primary" id="save-journal-btn">Save Reflection</button>
+        </div>
+      </div>
+
+      <!-- Saved Reflections List -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="margin:0;">Your Saved Pages</h3>
+          <span class="badge" id="journal-count">0 entries</span>
+        </div>
+        <div id="journal-list">
+          <p style="font-size:0.86rem; margin:0;">Your journal is quiet right now. Whenever you're ready, your first note will appear here.</p>
+        </div>
+
+        <!-- Quick Device Backup & Restore Bar -->
+        <div class="backup-strip">
+          <small><strong>Device Backup:</strong> Save a copy before clearing browser cache.</small>
+          <div class="backup-strip-actions">
+            <button type="button" class="pill-btn" id="quick-export-btn">⬇ Backup (.json)</button>
+            <button type="button" class="pill-btn" id="quick-import-btn">⬆ Restore</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION B: MY EMOTIONS (EMOTIONAL WEATHER) -->
+    <section class="view" id="view-emotions">
+      <span class="eyebrow">Emotional Weather</span>
+      <h1 style="font-size: 2rem; margin-bottom: 6px;">How is your inner weather today?</h1>
+      <p style="font-size: 0.9rem;">Like the sky, feelings shift and pass. Noticing your weather helps build self-awareness—never to label or diagnose.</p>
+
+      <div class="card">
+        <label class="field-label">Check in with today's emotional weather:</label>
+        <div class="weather-grid" id="weather-selector">
+          <button type="button" class="weather-btn" data-weather="Sunny" data-emoji="☀️">
+            <span class="emoji">☀️</span>
+            <span class="label">Sunny</span>
+            <span class="sub">Happy, hopeful, peaceful</span>
+          </button>
+          <button type="button" class="weather-btn" data-weather="Partly Cloudy" data-emoji="⛅">
+            <span class="emoji">⛅</span>
+            <span class="label">Partly Cloudy</span>
+            <span class="sub">Mixed emotions</span>
+          </button>
+          <button type="button" class="weather-btn" data-weather="Rainy" data-emoji="🌧️">
+            <span class="emoji">🌧️</span>
+            <span class="label">Rainy</span>
+            <span class="sub">Sad, lonely, heavy</span>
+          </button>
+          <button type="button" class="weather-btn" data-weather="Stormy" data-emoji="⛈️">
+            <span class="emoji">⛈️</span>
+            <span class="label">Stormy</span>
+            <span class="sub">Overwhelmed, distressed</span>
+          </button>
+          <button type="button" class="weather-btn" data-weather="Foggy" data-emoji="🌫️">
+            <span class="emoji">🌫️</span>
+            <span class="label">Foggy</span>
+            <span class="sub">Confused, mentally tired</span>
+          </button>
+        </div>
+
+        <label class="field-label" for="weather-note">A brief note about today's weather (Optional)</label>
+        <input type="text" id="weather-note" placeholder="e.g., Tired after work, but grateful for a quiet evening..." />
+
+        <button type="button" class="btn-primary" id="save-weather-btn">Record Today's Weather</button>
+      </div>
+
+      <!-- Gentle Pattern Reflection -->
+      <div class="card soft" id="weather-insight-box">
+        <span class="badge">Gentle Observation</span>
+        <p id="weather-insight-text" style="margin:8px 0 0; color:#1D331B; font-size:0.9rem;">
+          Log your emotional weather over a few days to gently observe your patterns here.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:4px;">Recent 14 Days</h3>
+        <p style="font-size:0.8rem; margin-bottom:10px;">A simple window into how your days have felt.</p>
+        <div class="history-grid" id="weather-history-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION C: CALM MOMENTS -->
+    <section class="view" id="view-calm">
+      <span class="eyebrow">Calm Moments</span>
+      <h1 style="font-size: 2rem; margin-bottom: 6px;">Small pauses for everyday moments.</h1>
+      <p style="font-size: 0.9rem;">Choose what matches what you need right now.</p>
+
+      <!-- Filter by Emotional Need -->
+      <div class="mode-pills" id="calm-filters">
+        <button type="button" class="mode-pill active" data-need="all">All Practices</button>
+        <button type="button" class="mode-pill" data-need="overwhelmed">When You're Overwhelmed</button>
+        <button type="button" class="mode-pill" data-need="thinking">When You Can't Stop Thinking</button>
+        <button type="button" class="mode-pill" data-need="lonely">When You Feel Lonely</button>
+        <button type="button" class="mode-pill" data-need="slow">When You Need to Slow Down</button>
+      </div>
+
+      <!-- Interactive Guided Breathing Tool -->
+      <div class="card" data-category="overwhelmed slow">
+        <span class="badge">Guided Breathing • 1 Minute</span>
+        <h3 style="margin:8px 0 4px;">Gentle 4-4-6 Breathing</h3>
+        <p style="font-size:0.86rem;">Inhale gently for 4 seconds, hold softly for 4, and exhale slowly for 6 seconds.</p>
+        <div class="breath-stage">
+          <div class="breath-circle" id="breath-circle">Ready</div>
+          <p id="breath-instruction" style="font-size:0.86rem; color:#1D331B; margin-bottom:12px;">
+            Find a comfortable posture and press start whenever you're ready.
+          </p>
+          <button type="button" class="btn-primary" id="breath-toggle-btn">Start Breathing</button>
+        </div>
+      </div>
+
+      <!-- 5-4-3-2-1 Grounding -->
+      <div class="card" data-category="overwhelmed thinking">
+        <span class="badge">Grounding Exercise</span>
+        <h3 style="margin:8px 0 6px;">5-4-3-2-1 Sensory Anchor</h3>
+        <p style="font-size:0.86rem;">When thoughts feel loud, gently bring your attention back to the room around you:</p>
+        <ul style="padding-left:18px; color:#1D331B; font-size:0.88rem; margin-bottom:0;">
+          <li><strong>5</strong> things you can see around you right now</li>
+          <li><strong>4</strong> things you can physically touch or feel</li>
+          <li><strong>3</strong> subtle sounds you can hear</li>
+          <li><strong>2</strong> things you can smell</li>
+          <li><strong>1</strong> slow, gentle breath you can take</li>
+        </ul>
+      </div>
+
+      <!-- Self-Compassion Practice -->
+      <div class="card" data-category="lonely overwhelmed">
+        <span class="badge">Self-Compassion Practice</span>
+        <h3 style="margin:8px 0 6px;">Hand on Heart Pause</h3>
+        <p style="font-size:0.86rem;">Place one hand gently over your chest or arm. Notice the warmth and say silently:</p>
+        <p class="serif" style="font-size:1.08rem; color:#1D331B; background:var(--cream); padding:12px 14px; border-radius:12px; margin-bottom:0;">
+          “This is a difficult moment, and it makes sense that I feel this way. May I be patient and kind with myself right now.”
+        </p>
+      </div>
+
+      <!-- Mindful Pause -->
+      <div class="card" data-category="slow thinking">
+        <span class="badge">Mindful Pause</span>
+        <h3 style="margin:8px 0 6px;">Unclench &amp; Drop Your Shoulders</h3>
+        <p style="font-size:0.86rem; margin-bottom:0;">
+          Notice if your jaw is tight, your brow is furrowed, or your shoulders are raised. Let your shoulders drop an inch, unclench your tongue from the roof of your mouth, and take one unhurried breath.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION D: QUIET STORIES -->
+    <section class="view" id="view-stories">
+      <span class="eyebrow">Quiet Stories</span>
+      <h1 style="font-size: 2rem; margin-bottom: 6px;">Stories that create room to reflect.</h1>
+      <p style="font-size: 0.9rem;">Read slowly. Every story includes a reflection, a psychological insight, and a small practice.</p>
+      <div id="stories-container"></div>
+    </section>
+
+    <!-- SECTION E: SACRED SPACES (OPTIONAL) -->
+    <section class="view" id="view-sacred">
+      <span class="eyebrow">Sacred Spaces • Optional</span>
+      <h1 style="font-size: 2rem; margin-bottom: 6px;">Quiet encouragement for the soul.</h1>
+      <p style="font-size: 0.9rem;">Scripture-based reflections and guided prayers for those who welcome a faith-centered space.</p>
+
+      <div class="card sand">
+        <span class="badge">Daily Scripture</span>
+        <p class="serif" style="font-size:1.25rem; color:#1D331B; margin:10px 0 6px;">
+          “Come to me, all you who are weary and burdened, and I will give you rest.”
+        </p>
+        <small style="color:#1D331B; font-weight:650;">Matthew 11:28</small>
+      </div>
+
+      <div class="card">
+        <h3>Biblical Reflection: Rest Without Pretending</h3>
+        <p style="font-size:0.9rem;">
+          Notice that the invitation is not “fix yourself first, then come.” It is an invitation for the weary and burdened as they are. Faith does not ask us to hide our exhaustion—it gives us a safe place to bring it honestly.
+        </p>
+        <h3 style="margin-top:16px;">A Short Guided Prayer</h3>
+        <p class="serif" style="font-size:1.05rem; color:#1D331B; background:var(--cream); padding:14px; border-radius:14px;">
+          “Lord, You see what I am carrying today—even the parts I cannot put into words. Quiet my hurried heart, remind me that I do not have to carry everything alone, and grant me peace for this next small step. Amen.”
+        </p>
+        <button type="button" class="btn-secondary" id="sacred-journal-btn">Reflect on this in My Journal</button>
+      </div>
+    </section>
+
+    <!-- Persistent Gentle Reminder -->
+    <footer class="gentle-footer">
+      <p class="serif">You don't have to figure everything out today.</p>
+      <small>
+        CALMIGO is a self-reflection and emotional wellness companion by TheCalmCollectivePH. It does not diagnose, treat, or replace professional mental health care.
+      </small>
+    </footer>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="App Navigation">
+    <div class="nav-tabs">
+      <button type="button" class="tab-btn active" data-target="view-journal">
+        <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M5 4.5h14v15H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        <span>My Journal</span>
+      </button>
+      <button type="button" class="tab-btn" data-target="view-emotions">
+        <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+        <span>My Emotions</span>
+      </button>
+      <button type="button" class="tab-btn" data-target="view-calm">
+        <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>
+        <span>Calm Moments</span>
+      </button>
+      <button type="button" class="tab-btn" data-target="view-stories">
+        <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 5.5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0z"/><path d="M20 5.5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0z"/></svg>
+        <span>Quiet Stories</span>
+      </button>
+      <button type="button" class="tab-btn hidden" id="tab-sacred" data-target="view-sacred">
+        <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"/></svg>
+        <span>Sacred Spaces</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Urgent Support / Crisis Guardrail Modal -->
+  <div class="modal-backdrop" id="support-modal" role="dialog" aria-modal="true" aria-labelledby="support-title">
+    <div class="modal-card">
+      <span class="badge" style="background:var(--alert-bg); color:var(--alert-ink);">Immediate Care &amp; Human Support</span>
+      <h2 id="support-title" style="margin:10px 0 8px;">You do not have to carry heavy moments alone.</h2>
+      <p style="font-size:0.9rem; color:#1D331B;">
+        CALMIGO is a self-reflection tool and cannot respond to emergencies. If you are feeling overwhelmed, unsafe, or thinking about harming yourself, please reach out to a trusted person or a free crisis support line right now:
+      </p>
+      <div class="card" style="background:var(--cream); box-shadow:none; padding:16px;">
+        <p style="margin-bottom:8px; color:#1D331B;"><strong>National Center for Mental Health (NCMH) Crisis Hotline (PH):</strong><br/>1553 (Luzon-wide toll-free) • 0917-899-8727 • 0966-351-4518</p>
+        <p style="margin-bottom:0; color:#1D331B;"><strong>Hopeline PH (24/7):</strong><br/>2919 (Globe/TM toll-free) • 0917-558-4673 • (02) 8804-4673</p>
+      </div>
+      <p style="font-size:0.82rem;">If you are in immediate physical danger, please call your local emergency number or go to the nearest hospital emergency department.</p>
+      <button type="button" class="btn-primary" id="close-support-btn" style="width:100%;">Close</button>
+    </div>
+  </div>
+
+  <!-- Settings & Local Privacy Modal -->
+  <div class="modal-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <span class="badge">Preferences &amp; Privacy</span>
+      <h2 id="settings-title" style="margin:10px 0 8px;">Your Space, Your Boundaries</h2>
+      <p style="font-size:0.86rem;">All journal entries and emotional weather logs are saved strictly on your device (<code>localStorage</code>). Nothing is uploaded to any server.</p>
+
+      <div class="card" style="box-shadow:none; background:var(--cream); padding:16px;">
+        <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer;">
+          <span>
+            <strong style="display:block; font-size:0.9rem; color:#1D331B;">Enable Sacred Spaces</strong>
+            <small style="color:var(--muted); font-size:0.78rem;">Include optional Scripture reflections &amp; guided prayers in navigation.</small>
+          </span>
+          <input type="checkbox" id="toggle-sacred" style="width:20px; height:20px; accent-color:#1D331B;" />
+        </label>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+        <button type="button" class="btn-secondary" id="export-data-btn">⬇ Download Local Backup (.json)</button>
+        <button type="button" class="btn-secondary" id="import-data-btn">⬆ Restore from Backup (.json)</button>
+        <button type="button" class="btn-secondary" id="clear-data-btn" style="color:var(--alert-ink); border-color:var(--alert-border);">Clear All Local Data</button>
+        <button type="button" class="btn-primary" id="close-settings-btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Restore Backup -->
+  <input type="file" id="restore-file-input" accept=".json,application/json" style="display:none;" />
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Register Service Worker for Offline PWA Support
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    // Online/Offline Status Indicator
+    const statusEl = document.getElementById('offline-status');
+    function updateOnlineStatus() {
+      statusEl.textContent = navigator.onLine
+        ? 'Private & Local • Offline Ready'
+        : 'Offline Mode • Entries Saved Locally';
+    }
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+    updateOnlineStatus();
+
+    // Local Storage Keys
+    const KEYS = {
+      journals: 'calmigo_journals_v1',
+      weather: 'calmigo_weather_v1',
+      sacred: 'calmigo_sacred_enabled_v1'
+    };
+
+    const ALL_EMOTIONS = ['Grateful', 'Peaceful', 'Tired', 'Anxious', 'Overwhelmed', 'Sad', 'Hopeful', 'Uncertain'];
+
+    const loadJSON = (key, fallback) => {
+      try { return JSON.parse(localStorage.getItem(key)) || fallback; }
+      catch { return fallback; }
+    };
+    const saveJSON = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+
+    // Navigation Tabs
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const views = document.querySelectorAll('.view');
+    function switchTab(targetId) {
+      tabButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.target === targetId));
+      views.forEach(v => v.classList.toggle('active', v.id === targetId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    tabButtons.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.target)));
+
+    // Sacred Spaces Optional Toggle
+    const sacredTab = document.getElementById('tab-sacred');
+    const toggleSacredCheckbox = document.getElementById('toggle-sacred');
+    function applySacredPreference() {
+      const enabled = localStorage.getItem(KEYS.sacred) === 'true';
+      toggleSacredCheckbox.checked = enabled;
+      sacredTab.classList.toggle('hidden', !enabled);
+    }
+    toggleSacredCheckbox.addEventListener('change', (e) => {
+      localStorage.setItem(KEYS.sacred, String(e.target.checked));
+      applySacredPreference();
+      if (!e.target.checked && document.getElementById('view-sacred').classList.contains('active')) {
+        switchTab('view-journal');
+      }
+    });
+    applySacredPreference();
+
+    // Daily Reflection Prompts
+    const prompts = [
+      "What has been weighing on your mind today?",
+      "What is something you wish someone understood about you?",
+      "What did you do today that you're quietly proud of?",
+      "Where in your body are you holding tension right now?",
+      "What is one thing you can give yourself permission to let go of tonight?"
+    ];
+    let promptIndex = new Date().getDate() % prompts.length;
+    const promptTextEl = document.getElementById('daily-prompt-text');
+    promptTextEl.textContent = prompts[promptIndex];
+
+    document.getElementById('new-prompt-btn').addEventListener('click', () => {
+      promptIndex = (promptIndex + 1) % prompts.length;
+      promptTextEl.textContent = prompts[promptIndex];
+    });
+
+    // Journal Modes & Composer
+    let currentMode = 'Daily Journal';
+    const modePills = document.querySelectorAll('#journal-modes .mode-pill');
+    const compStandard = document.getElementById('composer-standard');
+    const compGratitude = document.getElementById('composer-gratitude');
+    const compThought = document.getElementById('composer-thought');
+    const standardLabel = document.getElementById('standard-label');
+
+    function setJournalMode(mode) {
+      currentMode = mode;
+      modePills.forEach(p => p.classList.toggle('active', p.dataset.mode === mode));
+      compStandard.style.display = (mode === 'Daily Journal' || mode === 'Private Note') ? 'block' : 'none';
+      compGratitude.style.display = mode === 'Gratitude Journal' ? 'block' : 'none';
+      compThought.style.display = mode === 'Thought Reflection' ? 'block' : 'none';
+      standardLabel.textContent = mode === 'Private Note'
+        ? 'Private note — unstructured thoughts, just for you'
+        : 'Free writing — let your thoughts land gently';
+    }
+    modePills.forEach(pill => pill.addEventListener('click', () => setJournalMode(pill.dataset.mode)));
+
+    document.getElementById('use-prompt-btn').addEventListener('click', () => {
+      setJournalMode('Daily Journal');
+      const textarea = document.getElementById('journal-text');
+      textarea.value = `Prompt: "${prompts[promptIndex]}"\n\n`;
+      textarea.focus();
+    });
+
+    document.getElementById('sacred-journal-btn').addEventListener('click', () => {
+      switchTab('view-journal');
+      setJournalMode('Daily Journal');
+      const textarea = document.getElementById('journal-text');
+      textarea.value = 'Sacred Reflection (Matthew 11:28):\nWhat burden am I ready to lay down today?\n\n';
+      textarea.focus();
+    });
+
+    // Emotion Tags
+    const selectedEmotions = new Set();
+    document.querySelectorAll('#emotion-tags .tag-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const em = btn.dataset.emotion;
+        if (selectedEmotions.has(em)) {
+          selectedEmotions.delete(em);
+          btn.classList.remove('active');
+        } else {
+          selectedEmotions.add(em);
+          btn.classList.add('active');
+        }
+      });
+    });
+
+    // Crisis Keyword Gentle Intercept (Safety Guardrail)
+    const crisisPattern = /(suicide|kill myself|end my life|want to die|self[- ]?harm|hurt myself|magpakamatay)/i;
+    function checkCrisisSafety(text) {
+      if (crisisPattern.test(text)) {
+        document.getElementById('support-modal').classList.add('open');
+      }
+    }
+
+    // Track Currently Edited Entry ID
+    let editingEntryId = null;
+
+    // Save, Edit & Render Journal Entries
+    function renderJournals() {
+      const entries = loadJSON(KEYS.journals, []);
+      const listEl = document.getElementById('journal-list');
+      document.getElementById('journal-count').textContent = `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}`;
+
+      if (!entries.length) {
+        listEl.innerHTML = '<p style="font-size:0.86rem; margin:0;">Your journal is quiet right now. Whenever you\'re ready, your first note will appear here.</p>';
+        return;
+      }
+
+      listEl.innerHTML = entries.map(item => {
+        const isEditing = String(item.id) === String(editingEntryId);
+
+        if (isEditing) {
+          const itemEmotions = new Set(item.emotions || []);
+          const editTagsHtml = ALL_EMOTIONS.map(em => `
+            <button type="button" class="tag-btn ${itemEmotions.has(em) ? 'active' : ''}" data-edit-emotion="${em}" onclick="this.classList.toggle('active')">${em}</button>
+          `).join('');
+
+          return `
+            <div class="entry-item" id="entry-item-${escapeHTML(item.id)}">
+              <div class="entry-meta">
+                <span><strong>Editing • ${escapeHTML(item.mode)}</strong> • ${escapeHTML(item.date)}</span>
+              </div>
+              <div class="edit-box">
+                <label class="field-label" style="font-size:0.72rem;">Update emotions:</label>
+                <div class="edit-tags" id="edit-tags-${escapeHTML(item.id)}">${editTagsHtml}</div>
+                <label class="field-label" style="font-size:0.72rem;">Update reflection:</label>
+                <textarea id="edit-textarea-${escapeHTML(item.id)}" rows="4">${escapeHTML(item.content)}</textarea>
+                <div style="display:flex; justify-content:flex-end; gap:8px;">
+                  <button type="button" class="btn-secondary" onclick="cancelEditJournal()" style="padding:6px 14px; font-size:0.76rem;">Cancel</button>
+                  <button type="button" class="btn-primary" onclick="saveEditedJournal('${escapeHTML(item.id)}')" style="padding:6px 16px; font-size:0.76rem;">Save Changes</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const tagsHtml = item.emotions && item.emotions.length
+          ? `<div style="margin-bottom:6px;">${item.emotions.map(e => `<span class="badge" style="margin-right:4px;">${escapeHTML(e)}</span>`).join('')}</div>`
+          : '';
+        const editedBadge = item.editedAt ? ` <span style="opacity:0.75;">(edited)</span>` : '';
+
+        return `
+          <div class="entry-item">
+            <div class="entry-meta">
+              <span><strong>${escapeHTML(item.mode)}</strong> • ${escapeHTML(item.date)}${editedBadge}</span>
+              <div class="entry-actions">
+                <button type="button" class="pill-btn" onclick="startEditJournal('${escapeHTML(item.id)}')" style="padding:2px 9px; font-size:0.68rem;">Edit</button>
+                <button type="button" class="pill-btn danger" onclick="deleteJournal('${escapeHTML(item.id)}')" style="padding:2px 9px; font-size:0.68rem;">Remove</button>
+              </div>
+            </div>
+            ${tagsHtml}
+            <p style="white-space:pre-line; color:#1D331B; font-size:0.9rem; margin:0;">${escapeHTML(item.content)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.startEditJournal = (id) => {
+      editingEntryId = String(id);
+      renderJournals();
+      const ta = document.getElementById(`edit-textarea-${id}`);
+      if (ta) {
+        ta.focus();
+        ta.setSelectionRange(ta.value.length, ta.value.length);
+      }
+    };
+
+    window.cancelEditJournal = () => {
+      editingEntryId = null;
+      renderJournals();
+    };
+
+    window.saveEditedJournal = (id) => {
+      const ta = document.getElementById(`edit-textarea-${id}`);
+      if (!ta) return;
+      const updatedContent = ta.value.trim();
+      if (!updatedContent) {
+        showToast('Entry cannot be empty. Use Remove if you want to delete it.');
+        return;
+      }
+
+      checkCrisisSafety(updatedContent);
+
+      const tagContainer = document.getElementById(`edit-tags-${id}`);
+      const updatedEmotions = tagContainer
+        ? Array.from(tagContainer.querySelectorAll('.tag-btn.active')).map(b => b.dataset.editEmotion)
+        : [];
+
+      const entries = loadJSON(KEYS.journals, []).map(item => {
+        if (String(item.id) === String(id)) {
+          return {
+            ...item,
+            content: updatedContent,
+            emotions: updatedEmotions,
+            editedAt: new Date().toISOString()
+          };
+        }
+        return item;
+      });
+
+      saveJSON(KEYS.journals, entries);
+      editingEntryId = null;
+      renderJournals();
+      showToast('Changes saved!');
+    };
+
+    window.deleteJournal = (id) => {
+      if (!confirm('Remove this journal entry? This cannot be undone unless you have a backup.')) return;
+      const updated = loadJSON(KEYS.journals, []).filter(e => String(e.id) !== String(id));
+      if (String(editingEntryId) === String(id)) editingEntryId = null;
+      saveJSON(KEYS.journals, updated);
+      renderJournals();
+      showToast('Entry removed.');
+    };
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    document.getElementById('save-journal-btn').addEventListener('click', () => {
+      let content = '';
+      if (currentMode === 'Gratitude Journal') {
+        const g1 = document.getElementById('gratitude-1').value.trim();
+        const g2 = document.getElementById('gratitude-2').value.trim();
+        const g3 = document.getElementById('gratitude-3').value.trim();
+        content = [g1 && `1. ${g1}`, g2 && `2. ${g2}`, g3 && `3. ${g3}`].filter(Boolean).join('\n');
+        document.getElementById('gratitude-1').value = '';
+        document.getElementById('gratitude-2').value = '';
+        document.getElementById('gratitude-3').value = '';
+      } else if (currentMode === 'Thought Reflection') {
+        const ev = document.getElementById('thought-event').value.trim();
+        const th = document.getElementById('thought-mind').value.trim();
+        const fe = document.getElementById('thought-feel').value.trim();
+        content = [
+          ev && `What happened: ${ev}`,
+          th && `What I thought: ${th}`,
+          fe && `What I felt: ${fe}`
+        ].filter(Boolean).join('\n');
+        document.getElementById('thought-event').value = '';
+        document.getElementById('thought-mind').value = '';
+        document.getElementById('thought-feel').value = '';
+      } else {
+        content = document.getElementById('journal-text').value.trim();
+        document.getElementById('journal-text').value = '';
+      }
+
+      if (!content) {
+        showToast('Write a brief thought first before saving.');
+        return;
+      }
+
+      checkCrisisSafety(content);
+
+      const entries = loadJSON(KEYS.journals, []);
+      entries.unshift({
+        id: String(Date.now()),
+        mode: currentMode,
+        emotions: Array.from(selectedEmotions),
+        content,
+        date: new Date().toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+      });
+      saveJSON(KEYS.journals, entries);
+
+      selectedEmotions.clear();
+      document.querySelectorAll('#emotion-tags .tag-btn').forEach(b => b.classList.remove('active'));
+      editingEntryId = null;
+      renderJournals();
+      showToast('Reflection saved to your device.');
+    });
+
+    // Emotional Weather Logic
+    let selectedWeather = null;
+    const weatherBtns = document.querySelectorAll('.weather-btn');
+    weatherBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        weatherBtns.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedWeather = { weather: btn.dataset.weather, emoji: btn.dataset.emoji };
+      });
+    });
+
+    document.getElementById('save-weather-btn').addEventListener('click', () => {
+      if (!selectedWeather) {
+        showToast('Select how your inner weather feels first.');
+        return;
+      }
+      const note = document.getElementById('weather-note').value.trim();
+      checkCrisisSafety(note);
+
+      const logs = loadJSON(KEYS.weather, []);
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const filtered = logs.filter(l => l.dayKey !== todayKey);
+      filtered.unshift({
+        dayKey: todayKey,
+        label: new Date().toLocaleDateString('en-PH', { month: 'short', day: 'numeric' }),
+        weather: selectedWeather.weather,
+        emoji: selectedWeather.emoji,
+        note
+      });
+      saveJSON(KEYS.weather, filtered.slice(0, 30));
+      document.getElementById('weather-note').value = '';
+      renderWeather();
+      showToast("Today's emotional weather recorded.");
+    });
+
+    function renderWeather() {
+      const logs = loadJSON(KEYS.weather, []);
+      const grid = document.getElementById('weather-history-grid');
+      const insightEl = document.getElementById('weather-insight-text');
+
+      const recent = logs.slice(0, 14);
+      if (!recent.length) {
+        grid.innerHTML = '<p style="grid-column:1/-1; font-size:0.84rem; margin:0;">No weather check-ins yet. Choose how your inner sky feels above.</p>';
+        return;
+      }
+
+      grid.innerHTML = recent.map(item => `
+        <div class="day-box" title="${escapeHTML(item.weather + (item.note ? ': ' + item.note : ''))}">
+          <small>${escapeHTML(item.label)}</small>
+          <span>${item.emoji}</span>
+        </div>
+      `).join('');
+
+      const heavyCount = recent.filter(r => ['Rainy', 'Stormy', 'Foggy'].includes(r.weather)).length;
+      if (heavyCount >= 3) {
+        insightEl.textContent = `You've noticed several rainy, stormy, or foggy days recently. Be gentle with yourself—you might enjoy a grounding pause in Calm Moments or reaching out to someone you trust.`;
+      } else {
+        insightEl.textContent = `You've checked in ${recent.length} ${recent.length === 1 ? 'time' : 'times'} recently. Noticing your inner weather without judging it is already a meaningful step in self-awareness.`;
+      }
+    }
+
+    // Calm Moments Filters & Breathing Timer
+    document.querySelectorAll('#calm-filters .mode-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#calm-filters .mode-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const need = pill.dataset.need;
+        document.querySelectorAll('#view-calm .card[data-category]').forEach(card => {
+          card.style.display = (need === 'all' || card.dataset.category.includes(need)) ? 'block' : 'none';
+        });
+      });
+    });
+
+    let breathTimer = null;
+    const breathCircle = document.getElementById('breath-circle');
+    const breathInstr = document.getElementById('breath-instruction');
+    const breathBtn = document.getElementById('breath-toggle-btn');
+
+    function stopBreathing() {
+      clearTimeout(breathTimer);
+      breathTimer = null;
+      breathCircle.className = 'breath-circle';
+      breathCircle.textContent = 'Ready';
+      breathInstr.textContent = 'Take your time. Press start whenever you want another round.';
+      breathBtn.textContent = 'Start Breathing';
+    }
+
+    function runBreathCycle() {
+      breathCircle.className = 'breath-circle expand';
+      breathCircle.textContent = 'Inhale (4s)';
+      breathInstr.textContent = 'Breathe in gently through your nose...';
+
+      breathTimer = setTimeout(() => {
+        breathCircle.className = 'breath-circle hold';
+        breathCircle.textContent = 'Hold (4s)';
+        breathInstr.textContent = 'Hold softly without tension...';
+
+        breathTimer = setTimeout(() => {
+          breathCircle.className = 'breath-circle shrink';
+          breathCircle.textContent = 'Exhale (6s)';
+          breathInstr.textContent = 'Let the breath go slowly and drop your shoulders...';
+
+          breathTimer = setTimeout(() => {
+            if (breathTimer) runBreathCycle();
+          }, 6000);
+        }, 4000);
+      }, 4000);
+    }
+
+    breathBtn.addEventListener('click', () => {
+      if (breathTimer) {
+        stopBreathing();
+      } else {
+        breathBtn.textContent = 'Pause';
+        runBreathCycle();
+      }
+    });
+
+    // Quiet Stories Data (TCC Content)
+    const stories = [
+      {
+        title: "Empty Cup",
+        story: "A weary traveler came seeking answers, talking endlessly about everything he already knew. His host began pouring tea into the traveler's cup—and kept pouring even after it overflowed. 'Stop!' the traveler cried. 'The cup is full; no more can go in.' The host smiled gently: 'Like this cup, your mind is crowded with noise. Before you can receive peace, we must first make a little room.'",
+        reflection: "When our minds are packed with worry, expectations, and old hurt, even gentle encouragement feels hard to absorb.",
+        insight: "Cognitive overload reduces emotional flexibility. Creating space—through slowing down or naming what we carry—helps the nervous system settle before problem-solving.",
+        question: "What is one expectation or worry crowding your cup today that you can set down for an hour?",
+        exercise: "Close your eyes for 30 seconds and imagine setting a heavy bag down beside your chair. You don't have to carry it while resting."
+      },
+      {
+        title: "Two Wolves",
+        story: "An elder told a young person about a quiet struggle happening inside every human heart—between two wolves. One is driven by fear, bitterness, pride, and harsh self-judgment. The other is shaped by patience, compassion, humility, and quiet hope. 'Which one wins?' the youth asked. The elder replied, 'The one you feed.'",
+        reflection: "Having difficult emotions does not make you a bad or broken person. What shapes us over time is where we place our daily attention and care.",
+        insight: "Neuroplasticity and habit loops show that repeated self-criticism strengthens distress pathways, while practicing self-compassion gradually builds emotional resilience.",
+        question: "Which 'wolf' has been getting more attention in your inner self-talk lately?",
+        exercise: "Write one sentence in My Journal speaking to yourself the way you would comfort a close friend."
+      },
+      {
+        title: "Empty Hands",
+        story: "A child held tightly onto a small, sharp stone, afraid that opening his fingers meant losing everything he had. Because his fist stayed closed, he could not receive the warm bread offered to him. Only when he dared to open his hands did he realize letting go was not loss—it was readiness.",
+        reflection: "Sometimes we cling to control, resentment, or overthinking because it feels familiar, even when it hurts our hands.",
+        insight: "Psychological acceptance is not passive resignation; it is releasing rigid control over what we cannot change so we have energy for healthy choices.",
+        question: "What are you holding onto tightly right now out of fear?",
+        exercise: "Literally clench both fists for 5 seconds, then slowly open your palms face-up on your lap and notice the release of tension."
+      }
+    ];
+
+    document.getElementById('stories-container').innerHTML = stories.map(s => `
+      <article class="card">
+        <span class="badge">Interactive Story</span>
+        <h2 style="margin:10px 0 12px;">${s.title}</h2>
+        <div class="story-block">
+          <h4>1. The Story</h4>
+          <p style="color:#1D331B; font-size:0.94rem; margin:0;">${s.story}</p>
+        </div>
+        <div class="story-block">
+          <h4>2. Reflection</h4>
+          <p style="margin:0; font-size:0.9rem;">${s.reflection}</p>
+        </div>
+        <div class="story-block">
+          <h4>3. Psychological Insight</h4>
+          <p style="margin:0; font-size:0.9rem;">${s.insight}</p>
+        </div>
+        <div class="story-block">
+          <h4>4. Reflection Question</h4>
+          <p class="serif" style="color:#1D331B; font-size:1.05rem; margin:0;">“${s.question}”</p>
+        </div>
+        <div class="story-block">
+          <h4>5. Simple Exercise</h4>
+          <p style="margin:0; font-size:0.9rem; color:#1D331B;"><strong>Try this:</strong> ${s.exercise}</p>
+        </div>
+      </article>
+    `).join('');
+
+    // Modals (Urgent Support & Settings)
+    const supportModal = document.getElementById('support-modal');
+    const settingsModal = document.getElementById('settings-modal');
+
+    document.getElementById('open-support-btn').addEventListener('click', () => supportModal.classList.add('open'));
+    document.getElementById('close-support-btn').addEventListener('click', () => supportModal.classList.remove('open'));
+    document.getElementById('open-settings-btn').addEventListener('click', () => settingsModal.classList.add('open'));
+    document.getElementById('close-settings-btn').addEventListener('click', () => settingsModal.classList.remove('open'));
+
+    // Export, Restore & Clear Local Data
+    function exportBackupFile() {
+      const journals = loadJSON(KEYS.journals, []);
+      const weather = loadJSON(KEYS.weather, []);
+      if (!journals.length && !weather.length) {
+        showToast('No journal entries or weather logs to backup yet.');
+        return;
+      }
+
+      const payload = {
+        app: 'CALMIGO',
+        exportedAt: new Date().toISOString(),
+        sacredEnabled: localStorage.getItem(KEYS.sacred) === 'true',
+        journals,
+        weather
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `calmigo-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup file downloaded!');
+    }
+
+    const restoreFileInput = document.getElementById('restore-file-input');
+    function triggerRestoreFile() {
+      restoreFileInput.click();
+    }
+
+    restoreFileInput.addEventListener('change', (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          const incomingJournals = Array.isArray(data.journals) ? data.journals : (Array.isArray(data) ? data : []);
+          const incomingWeather = Array.isArray(data.weather) ? data.weather : [];
+
+          if (!incomingJournals.length && !incomingWeather.length) {
+            throw new Error('Empty or invalid backup');
+          }
+
+          // Merge Journals without duplicates
+          const existingJournals = loadJSON(KEYS.journals, []);
+          const existingIds = new Set(existingJournals.map(j => String(j.id)));
+          const mergedJournals = [...existingJournals];
+          let addedJournals = 0;
+
+          incomingJournals.forEach(item => {
+            if (item && item.id && item.content && !existingIds.has(String(item.id))) {
+              mergedJournals.push({
+                id: String(item.id),
+                mode: item.mode || 'Daily Journal',
+                emotions: Array.isArray(item.emotions) ? item.emotions : [],
+                content: String(item.content),
+                date: item.date || '',
+                ...(item.editedAt ? { editedAt: item.editedAt } : {})
+              });
+              addedJournals++;
+            }
+          });
+          mergedJournals.sort((a, b) => Number(b.id) - Number(a.id));
+          saveJSON(KEYS.journals, mergedJournals);
+
+          // Merge Weather logs by dayKey without duplicates
+          const existingWeather = loadJSON(KEYS.weather, []);
+          const weatherMap = new Map(existingWeather.map(w => [w.dayKey, w]));
+          let addedWeather = 0;
+
+          incomingWeather.forEach(item => {
+            if (item && item.dayKey && !weatherMap.has(item.dayKey)) {
+              weatherMap.set(item.dayKey, item);
+              addedWeather++;
+            }
+          });
+          const mergedWeather = Array.from(weatherMap.values())
+            .sort((a, b) => b.dayKey.localeCompare(a.dayKey))
+            .slice(0, 30);
+          saveJSON(KEYS.weather, mergedWeather);
+
+          // Restore Sacred Spaces preference if present
+          if (typeof data.sacredEnabled === 'boolean') {
+            localStorage.setItem(KEYS.sacred, String(data.sacredEnabled));
+            applySacredPreference();
+          }
+
+          editingEntryId = null;
+          renderJournals();
+          renderWeather();
+          settingsModal.classList.remove('open');
+          showToast(`Restored ${addedJournals} journal(s) & ${addedWeather} weather log(s)!`);
+        } catch (err) {
+          alert('Invalid backup file. Please select a valid CALMIGO .json backup file.');
+        } finally {
+          restoreFileInput.value = '';
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('export-data-btn').addEventListener('click', exportBackupFile);
+    document.getElementById('import-data-btn').addEventListener('click', triggerRestoreFile);
+    document.getElementById('quick-export-btn').addEventListener('click', exportBackupFile);
+    document.getElementById('quick-import-btn').addEventListener('click', triggerRestoreFile);
+
+    document.getElementById('clear-data-btn').addEventListener('click', () => {
+      if (confirm('Remove all saved journal entries and emotional weather logs from this browser?')) {
+        localStorage.removeItem(KEYS.journals);
+        localStorage.removeItem(KEYS.weather);
+        editingEntryId = null;
+        renderJournals();
+        renderWeather();
+        settingsModal.classList.remove('open');
+        showToast('All local data cleared.');
+      }
+    });
+
+    // Initial Render
+    renderJournals();
+    renderWeather();
+  </script>
+</body>
+</html>

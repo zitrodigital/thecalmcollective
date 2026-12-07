@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1D331B">
+  <meta name="description" content="TheCalmCollective Community — a gentle space where stories are shared, feelings are respected, and no one has to navigate life's difficult moments alone.">
+  <title>Community | TheCalmCollective</title>
+  <style>
+    :root{--cream:#f7f5ef;--paper:#fffefa;--sage:#1D331B;--sage-dark:#1D331B;--sage-pale:#e8ede6;--ink:#1D331B;--muted:#556154;--line:#e5e6de;--sand:#eee7dc;--white:#fff;--shadow:0 18px 55px rgba(29,51,27,.08);--radius:24px;--serif:Georgia,"Times New Roman",serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}.container{width:min(1160px,calc(100% - 48px));margin:auto}.eyebrow{display:inline-flex;align-items:center;gap:10px;color:#1D331B;font-size:.7rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase}.eyebrow:before{content:"";width:24px;height:1px;background:#1D331B}h1,h2,h3,p{margin-top:0}h1,h2,.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.035em;color:#1D331B}h1{font-size:clamp(3.2rem,7vw,6rem);line-height:.98}h2{font-size:clamp(2.3rem,4.5vw,3.7rem);line-height:1.08}h3{font-size:1.15rem;line-height:1.3;color:#1D331B}p{color:var(--muted)}.section{padding:100px 0}.section-intro{max-width:680px;margin-bottom:45px}.section-intro h2{margin:15px 0 18px}.section-intro p{font-size:1.04rem}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 23px;border-radius:999px;border:1px solid transparent;font-size:.88rem;font-weight:700;transition:.2s;cursor:pointer}.btn:hover{transform:translateY(-2px)}.btn-primary{background:#1D331B;color:white}.btn-primary:hover{background:#142412}.btn-secondary{border-color:#1D331B;background:transparent;color:#1D331B}.btn-secondary:hover{background:var(--sage-pale)}
+    .site-header{position:sticky;top:0;z-index:10;background:rgba(247,245,239,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(222,225,216,.8)}.nav-wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:37px;height:37px;border:1px solid #1D331B;border-radius:50%;display:grid;place-items:center;color:#1D331B;font-family:var(--serif);font-size:1.25rem}.brand-name{display:flex;flex-direction:column;line-height:1.1}.brand-name strong{font-size:.9rem;letter-spacing:-.02em;color:#1D331B}.brand-name small{margin-top:5px;color:var(--muted);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase}.nav-links{display:flex;align-items:center;gap:25px}.nav-links a{font-size:.78rem;font-weight:650;color:#1D331B;opacity:.85}.nav-links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}.menu-toggle{display:none;border:0;background:none;font-size:1.5rem;color:#1D331B}
+    .hero{position:relative;overflow:hidden;padding:92px 0 95px}.hero:before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;right:-170px;top:-230px;background:radial-gradient(circle,#e7ece3 0,rgba(231,236,227,0) 70%);pointer-events:none}.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:55px;align-items:center;position:relative}.hero-copy{max-width:640px}.hero h1{margin:22px 0}.hero h1 em{font-style:normal;color:#1D331B}.hero-copy>p{font-size:1.1rem;max-width:550px;line-height:1.85}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.hero-note{font-size:.78rem;color:#1D331B;margin-top:24px}.hero-note span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1D331B;margin-right:8px}.preview-wrap{position:relative;padding:18px}.preview-glow{position:absolute;inset:0;border-radius:42% 58% 55% 45%;background:#e9eee6;transform:rotate(-8deg)}.feed-preview{position:relative;background:var(--paper);border:1px solid #e4e7df;border-radius:25px;padding:23px;box-shadow:var(--shadow);transform:rotate(1.5deg)}.preview-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:17px;border-bottom:1px solid var(--line)}.preview-top strong{font-family:var(--serif);font-size:1.35rem;font-weight:400;color:#1D331B}.preview-pill{font-size:.65rem;color:#1D331B;font-weight:650;background:var(--sage-pale);padding:6px 10px;border-radius:99px}.compose{display:flex;gap:12px;align-items:center;padding:17px 0}.avatar{width:37px;height:37px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e9eee6;color:#1D331B;font-family:var(--serif)}.compose-box{flex:1;border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:#8b938c;font-size:.76rem}.post{border:1px solid var(--line);border-radius:17px;padding:16px;margin-top:12px}.post-head{display:flex;align-items:center;gap:10px}.post-head strong{display:block;font-size:.76rem;color:#1D331B}.post-head small{display:block;color:#89918a;font-size:.64rem}.post p{font-size:.78rem;line-height:1.65;margin:14px 0}.post-reactions{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid #eff0eb;padding-top:12px}.reaction{background:#f3f5f0;border-radius:99px;padding:5px 9px;font-size:.65rem;color:#1D331B;font-weight:600}.preview-foot{font-size:.65rem;color:#8b938c;text-align:center;margin:15px 0 0}
+    .principles{background:#eef1eb}.principle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.principle{background:rgba(255,254,250,.78);border:1px solid #e0e6de;border-radius:21px;padding:27px}.principle-icon{width:43px;height:43px;border-radius:14px;background:var(--sage-pale);color:#1D331B;display:grid;place-items:center;font-size:1.2rem;margin-bottom:19px}.principle h3{margin-bottom:8px}.principle p{font-size:.88rem;margin:0}.feed-section{background:var(--paper)}.feed-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:center}.reaction-list{display:grid;gap:12px;margin:28px 0}.reaction-row{display:flex;align-items:center;gap:14px;padding:12px 15px;border:1px solid var(--line);border-radius:15px;background:#fff}.reaction-row span{font-size:1.25rem}.reaction-row strong{display:block;font-size:.84rem;color:#1D331B}.reaction-row small{display:block;color:var(--muted);font-size:.75rem}.no-metrics{background:#eef1eb;border-radius:25px;padding:35px}.no-metrics h3{font-family:var(--serif);font-size:1.65rem;font-weight:400;color:#1D331B}.no-metrics p{font-size:.9rem}.no-metrics .quiet-stat{display:flex;justify-content:space-between;border-top:1px solid #dbe2d8;padding:13px 0;color:#1D331B;font-size:.82rem}.no-metrics .quiet-stat strong{font-weight:700;color:#1D331B}
+    .spaces{background:#f0eee7}.space-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.space-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;min-height:175px}.space-card .space-symbol{font-size:1.35rem}.space-card h3{margin:12px 0 7px}.space-card p{font-size:.84rem;margin:0}.anonymous-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.anonymous-art{background:#e9eee6;border-radius:28px;min-height:350px;display:grid;place-items:center;padding:35px}.privacy-card{width:min(100%,340px);background:var(--paper);border:1px solid #dfe5dc;border-radius:20px;padding:24px;box-shadow:var(--shadow)}.privacy-card small{color:#1D331B;letter-spacing:.12em;text-transform:uppercase;font-size:.63rem;font-weight:700}.privacy-card h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin:12px 0;color:#1D331B}.privacy-options{display:grid;gap:9px;margin-top:18px}.privacy-option{padding:11px 13px;border:1px solid var(--line);border-radius:12px;font-size:.78rem}.privacy-option.selected{border-color:#1D331B;background:#f0f4ed;color:#1D331B;font-weight:650}.anonymous-copy h2{margin:15px 0 18px}.check-list{list-style:none;padding:0;margin:23px 0;display:grid;gap:11px}.check-list li{font-size:.9rem;color:#1D331B}.check-list li:before{content:"✓";color:#1D331B;font-weight:800;margin-right:10px}
+    .calmigo-link{background:#eef1eb}.calmigo-panel{background:#1D331B;color:white;border-radius:30px;padding:55px;display:grid;grid-template-columns:1fr auto;gap:35px;align-items:center}.calmigo-panel .eyebrow{color:#d6e0d5}.calmigo-panel .eyebrow:before{background:#d6e0d5}.calmigo-panel h2{margin:17px 0;color:white}.calmigo-panel p{color:#dce5dc;max-width:650px;margin:0}.calmigo-panel .btn{background:var(--cream);color:#1D331B;white-space:nowrap}
+    .safety-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:start}.safety-card{background:#f0eee7;border-radius:24px;padding:30px}.safety-card h3{font-family:var(--serif);font-weight:400;font-size:1.55rem;color:#1D331B}.safety-card ul{padding-left:19px;margin-bottom:0}.safety-card li{padding:5px 0;color:#1D331B;font-size:.88rem}.boundary-note{font-size:.84rem;padding:18px 20px;border-left:3px solid #1D331B;background:#f6f7f2;margin-top:18px;color:#1D331B}.closing{background:#1D331B;color:white;text-align:center;padding:88px 0}.closing .eyebrow{color:#d6e0d5}.closing .eyebrow:before{background:#d6e0d5}.closing h2{max-width:780px;margin:18px auto;color:white}.closing p{max-width:650px;color:#dce5dc;margin:0 auto 28px}.closing .btn{background:var(--cream);color:#1D331B}footer{background:#1D331B;color:white;padding:38px 0;border-top:1px solid rgba(255,255,255,.15)}footer .footer-row{display:flex;justify-content:space-between;gap:25px;align-items:center}footer .brand-mark{border-color:#9bb099;color:#e6efe5}footer .brand-name small{color:#d2ddd1}footer p{font-size:.75rem;color:#d2ddd1;margin:8px 0 0}footer a{font-size:.8rem;color:#e2eae1}footer a:hover{color:white;text-decoration:underline}.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+    @media(max-width:900px){.hero-grid,.feed-grid,.anonymous-grid,.safety-grid{grid-template-columns:1fr}.hero-grid{gap:35px}.preview-wrap{max-width:620px;margin:auto;width:100%}.principle-grid,.space-grid{grid-template-columns:repeat(2,1fr)}.calmigo-panel{grid-template-columns:1fr}.calmigo-panel .btn{justify-self:start}.feed-grid{gap:30px}.anonymous-grid{gap:30px}}
+    @media(max-width:700px){.container{width:min(100% - 34px,560px)}.section{padding:76px 0}.nav-wrap{min-height:70px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;padding:16px 24px 22px;background:var(--cream);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links a{padding:11px 0;border-bottom:1px solid var(--line);font-size:.9rem}.hero{padding:65px 0 70px}.hero-copy>p{font-size:1rem}.hero-actions .btn{width:100%}.feed-preview{padding:16px}.principle-grid,.space-grid{grid-template-columns:1fr}.principle{padding:23px}.calmigo-panel{padding:34px 25px}.anonymous-art{min-height:300px}.closing{padding:70px 0}footer .footer-row{align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="TheCalmCollective home"><span class="brand-mark" aria-hidden="true">✳</span><span class="brand-name"><strong>TheCalmCollective</strong><small>A safe space that honors emotional truth as it is.</small></span></a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="community-navigation">☰</button>
+      <nav class="nav-links" id="community-navigation" aria-label="Community navigation"><a href="#how-it-works">How it works</a><a href="#spaces">Community spaces</a><a href="#safety">Our guidelines</a><a href="index.html#calmigo">Meet CALMIGO</a></nav>
+      <a class="btn btn-primary" href="#join">Explore the vision <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">TheCalmCollective Community</span>
+          <h1>A Space to Be Heard,<br><em>A Place to Belong.</em></h1>
+          <p>A gentle space where stories are shared, feelings are respected, and no one has to navigate life's difficult moments alone.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#how-it-works">Discover the community <span aria-hidden="true">→</span></a><a class="btn btn-secondary" href="#safety">What makes this space different?</a></div>
+          <div class="hero-note"><span></span> A community shaped by care, respect, and shared humanity.</div>
+        </div>
+        <div class="preview-wrap" aria-label="Illustrative preview of a community feed">
+          <div class="preview-glow"></div><div class="feed-preview">
+            <div class="preview-top"><strong>A little space to share</strong><span class="preview-pill">Community preview</span></div>
+            <div class="compose"><div class="avatar">Y</div><div class="compose-box">What's on your mind today?</div></div>
+            <article class="post"><div class="post-head"><div class="avatar">A</div><div><strong>A community member</strong><small>Shared with care · A moment ago</small></div></div><p>Today felt heavier than I expected. I don't need advice right now. I just wanted to put that into words.</p><div class="post-reactions"><span class="reaction">🤍 I Hear You</span><span class="reaction">🌱 I'm With You</span></div></article>
+            <article class="post"><div class="post-head"><div class="avatar">M</div><div><strong>Another member</strong><small>Everyday Stories · Today</small></div></div><p>One small thing that helped me today was stepping outside and taking a slow breath.</p><div class="post-reactions"><span class="reaction">🫂 Sending Support</span><span class="reaction">🕊️ Wishing You Peace</span></div></article>
+            <div class="preview-foot">An illustrative concept — not a live community feed.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section principles" id="how-it-works">
+      <div class="container"><div class="section-intro"><span class="eyebrow">A different kind of social space</span><h2>Connection without the pressure.</h2><p>Familiar ways to share and connect, shaped around a gentler experience. Here, being heard matters more than being seen by everyone.</p></div>
+        <div class="principle-grid">
+          <article class="principle"><div class="principle-icon">✎</div><h3>Share a Thought</h3><p>Share feelings, thoughts, and personal reflections in your own words and at your own pace.</p></article>
+          <article class="principle"><div class="principle-icon">☼</div><h3>How Are You Feeling Today?</h3><p>Choose a simple mood check-in when you want to. Sharing how you feel is always optional.</p></article>
+          <article class="principle"><div class="principle-icon">▤</div><h3>Community Stories</h3><p>Offer a glimpse into your experience and make room for the stories of others.</p></article>
+          <article class="principle"><div class="principle-icon">♡</div><h3>Gentle Responses</h3><p>Respond with care through supportive reactions that acknowledge, encourage, and comfort.</p></article>
+          <article class="principle"><div class="principle-icon">↳</div><h3>Comments and Replies</h3><p>Have thoughtful conversations that make space for understanding rather than arguments.</p></article>
+          <article class="principle"><div class="principle-icon">◌</div><h3>Room to Be Yourself</h3><p>Choose what to share, when to participate, and when you simply need to read and reflect.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section feed-section">
+      <div class="container feed-grid">
+        <div><span class="eyebrow">Gentle responses</span><h2>Not every moment needs a Like.</h2><p>Sometimes a person doesn't need applause or advice. They need to know their words were received with kindness.</p>
+          <div class="reaction-list">
+            <div class="reaction-row"><span>🤍</span><div><strong>I Hear You</strong><small>I acknowledge your feelings.</small></div></div>
+            <div class="reaction-row"><span>🌱</span><div><strong>I'm With You</strong><small>You're not alone.</small></div></div>
+            <div class="reaction-row"><span>🫂</span><div><strong>Sending Support</strong><small>I want to offer comfort.</small></div></div>
+            <div class="reaction-row"><span>🕊️</span><div><strong>Wishing You Peace</strong><small>I hope you find a moment of calm.</small></div></div>
+            <div class="reaction-row"><span>💚</span><div><strong>Thank You for Sharing</strong><small>Your story matters.</small></div></div>
+          </div>
+        </div>
+        <aside class="no-metrics"><span class="eyebrow">Connection over comparison</span><h3>We won't measure your worth in numbers.</h3><p>The community is designed without public follower counts, popularity contests, or pressure to collect likes.</p><div class="quiet-stat"><span>Public follower counts</span><strong>Not the focus</strong></div><div class="quiet-stat"><span>Popularity rankings</span><strong>Not the focus</strong></div><div class="quiet-stat"><span>Meaningful connection</span><strong>Always welcome</strong></div></aside>
+      </div>
+    </section>
+    <section class="section spaces" id="spaces">
+      <div class="container"><div class="section-intro"><span class="eyebrow">Find your conversation</span><h2>Different stories. Shared humanity.</h2><p>Community spaces help members find conversations that feel relevant to their experiences. These are proposed spaces for the community experience.</p></div>
+        <div class="space-grid">
+          <article class="space-card"><span class="space-symbol">🌿</span><h3>Emotional Wellness</h3><p>Understanding emotions, everyday stress, and personal experiences.</p></article>
+          <article class="space-card"><span class="space-symbol">🤝</span><h3>Relationships</h3><p>Marriage, family, friendships, and the connections that shape us.</p></article>
+          <article class="space-card"><span class="space-symbol">🕯️</span><h3>Quiet Moments</h3><p>Reflections, gratitude, small comforts, and moments of stillness.</p></article>
+          <article class="space-card"><span class="space-symbol">🍂</span><h3>Life Transitions</h3><p>Grief, aging, change, uncertainty, and new beginnings.</p></article>
+          <article class="space-card"><span class="space-symbol">✨</span><h3>Faith & Spirituality</h3><p>An optional space for faith-based reflections and spiritual encouragement.</p></article>
+          <article class="space-card"><span class="space-symbol">📖</span><h3>Everyday Stories</h3><p>Ordinary experiences, personal milestones, and stories worth sharing.</p></article>
+          <article class="space-card"><span class="space-symbol">🌱</span><h3>CALMIGO Experiences</h3><p>Share what you've learned from using CALMIGO — only what you choose to make public.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="anonymous">
+      <div class="container anonymous-grid">
+        <div class="anonymous-art"><div class="privacy-card"><small>Choose how to share</small><h3>Your story. Your choice.</h3><div class="privacy-options"><div class="privacy-option selected">◉ Share with my display name</div><div class="privacy-option">○ Use a community name</div><div class="privacy-option">○ Share anonymously</div></div></div></div>
+        <div class="anonymous-copy"><span class="eyebrow">A choice, not a requirement</span><h2>Share in the way that feels right.</h2><p>Some stories are easier to tell when your identity stays private. The proposed community experience will let members choose how their post appears to others.</p><ul class="check-list"><li>Use your member display name.</li><li>Choose a separate community name.</li><li>Post anonymously to other members.</li><li>Keep account-level accountability for safety and moderation.</li></ul><p><strong style="color:#1D331B">Privacy matters:</strong> anonymous to other members does not mean untraceable to the platform.</p></div>
+      </div>
+    </section>
+    <section class="section calmigo-link">
+      <div class="container"><div class="calmigo-panel"><div><span class="eyebrow">A companion, and a community</span><h2>CALMIGO is your private space to reflect. The community is a place to connect.</h2><p>Your journal entries, emotional check-ins, and private reflections are not community posts. Nothing from CALMIGO should be shared publicly unless you deliberately choose to create and publish a separate post.</p></div><a class="btn" href="index.html#calmigo">Meet CALMIGO <span aria-hidden="true">↗</span></a></div></div>
+    </section>
+    <section class="section" id="safety">
+      <div class="container safety-grid">
+        <div><span class="eyebrow">Care with clear boundaries</span><h2>A safer space is something we build together.</h2><p>Our community will be guided by respect, thoughtful moderation, and clear expectations. Members should be able to participate without being shamed, pressured, or treated as a diagnosis.</p><div class="boundary-note"><strong>A peer-support space, not a therapy service.</strong> Community conversations are for connection and shared reflection. They do not replace professional mental health care, diagnosis, treatment, or crisis support.</div></div>
+        <div class="safety-card"><h3>Our community commitments</h3><ul><li>Respect different experiences and perspectives.</li><li>No bullying, harassment, shaming, or exploitation.</li><li>No diagnosing other members or presenting personal opinions as medical advice.</li><li>No pressure to disclose personal details or respond to anyone.</li><li>Report harmful content and respect moderation decisions.</li><li>Protect personal information — yours and other people's.</li><li>Seek qualified or emergency support when a situation needs more than peer support.</li></ul></div>
+      </div>
+    </section>
+    <section class="closing" id="join">
+      <div class="container"><span class="eyebrow">TheCalmCollective Community</span><h2>A gentle space where stories are shared, feelings are respected, and no one has to navigate life's difficult moments alone.</h2><p>We're shaping a community around presence, compassion, and meaningful connection. This page introduces the vision; member accounts and community participation will be introduced in a later development phase.</p><a class="btn" href="index.html">Return to TheCalmCollective <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+  <footer><div class="container footer-row"><div><a class="brand" href="index.html"><span class="brand-mark">✳</span><span class="brand-name"><strong style="color:white">TheCalmCollective</strong><small>Community</small></span></a><p>A safe space that honors emotional truth as it is.</p></div><nav class="footer-links" aria-label="Footer navigation"><a href="index.html">Home</a><a href="index.html#calmigo">CALMIGO</a><a href="#spaces">Community Spaces</a><a href="#safety">Guidelines</a></nav></div></footer>
+  <script>
+    // Mobile navigation toggle for the community landing page.
+    const menuButton = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      menuButton.textContent = isOpen ? '×' : '☰';
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation');
+      menuButton.textContent = '☰';
+    }));
+  </script>
+</body>
+</html>
