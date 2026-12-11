@@ -402,11 +402,8 @@
   <header class="app-header">
     <div class="header-inner">
       <a href="index.html" class="brand" title="Back to TheCalmCollectivePH">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
-            <path d="M19.5 4.5C11 4.7 5.3 7.2 5.3 13.1c0 3.2 2.1 5.1 4.8 5.1 5.8 0 8.9-6.1 9.4-13.7Z"/>
-            <path d="M3.5 21c2.8-5.2 6.5-8.4 11.2-11"/>
-          </svg>
+        <span class="brand-mark" aria-hidden="true" style="border:0;border-radius:0;width:40px;height:40px;">
+          <img src="./logo.png" alt="Calmigo logo" style="width:40px;height:40px;object-fit:contain;" onerror="this.style.display='none';" />
         </span>
         <span class="brand-title">
           <strong>CALMIGO</strong>
@@ -414,7 +411,6 @@
         </span>
       </a>
       <div class="header-actions">
-        <button class="pill-btn support" id="open-support-btn" type="button">Urgent Support</button>
         <button class="pill-btn" id="open-settings-btn" type="button">Settings</button>
       </div>
     </div>
@@ -456,7 +452,7 @@
         <form id="unlock-pin-form" autocomplete="off">
           <input type="password" id="unlock-pin-input" class="pin-input-field" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" aria-label="Enter 4-digit PIN" />
           <div id="unlock-pin-error" class="pin-error-text" role="alert"></div>
-          <button type="submit" class="btn-primary" style="width:100%;">Unlock Journal</button>
+          <button type="submit" id="unlock-pin-submit-btn" class="btn-primary" style="width:100%;">Unlock Journal</button>
         </form>
 
         <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--line);">
@@ -480,9 +476,8 @@
 
           <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--line);">
             <p style="font-size:0.74rem; margin-bottom:8px;">
-              <strong>Don't have your Recovery Key?</strong> Because your journal is encrypted on this device, we cannot bypass the lock without it. If you have an unencrypted backup or wish to start fresh, you can reset local journal data below.
+              <strong>Don't have your Recovery Key?</strong> Because your journal is encrypted on this device, Calmigo cannot bypass the lock or recreate a lost Recovery Key. If both your PIN and Recovery Key are unavailable, your encrypted records may no longer be accessible. Your data will not be erased automatically.
             </p>
-            <button type="button" class="pill-btn danger" id="reset-locked-journal-btn" style="width:100%; justify-content:center; padding:8px 12px;">Reset Local Journal Data</button>
           </div>
         </div>
       </div>
@@ -759,8 +754,11 @@
           <span class="badge" id="pin-status-badge">Off • Unencrypted</span>
         </div>
         <p style="font-size:0.78rem; margin:6px 0 8px; color:#1D331B;">
-          <strong>How PIN &amp; encryption work together:</strong> When enabled, your 4-digit PIN and a one-time <strong>Recovery Key</strong> unlock a 256-bit AES-GCM encryption key inside your browser. Your journal entries are encrypted before being saved—we never see your PIN, your Recovery Key, or your reflections.
+          <strong>How PIN &amp; encryption work together:</strong> When enabled, your PIN and Recovery Key protect a 256-bit AES-GCM key in this browser. Your Journal and Emotional Weather records are encrypted before they are saved. Calmigo does not receive your PIN, Recovery Key, or reflections.
         </p>
+        <div class="card notice" style="padding:10px 12px;margin:8px 0 12px;">
+          <p style="font-size:.75rem;margin:0;"><strong>Important:</strong> A 4-digit PIN has only 10,000 possible combinations. The app adds a short waiting period after incorrect attempts, but this does not prevent someone with a copied encrypted storage file from testing PIN guesses offline. Use a PIN that is not easy to guess and keep your Recovery Key in a separate safe place.</p>
+        </div>
 
         <!-- Clear Pros & Cons Choice Note -->
         <div class="pros-cons-grid">
@@ -774,7 +772,7 @@
           <div class="pros-cons-box">
             <strong>With PIN + Recovery Key</strong>
             <ul>
-              <li><strong>Pros:</strong> Strong AES-GCM encryption for saved journal entries, auto-lock timer, and PIN recovery using your Recovery Key.</li>
+              <li><strong>Pros:</strong> AES-GCM encryption for Journal and Emotional Weather records, auto-lock options, and PIN recovery using your Recovery Key.</li>
               <li><strong>Cons:</strong> You must save your Recovery Key safely. If both PIN and Recovery Key are lost, encrypted entries cannot be opened.</li>
             </ul>
           </div>
@@ -823,10 +821,14 @@
             <option value="30">After 30 minutes of inactivity</option>
             <option value="0">Never auto-lock (manual lock only)</option>
           </select>
+          <label style="display:flex;align-items:flex-start;gap:9px;font-size:.76rem;color:var(--muted);margin:8px 0 12px;cursor:pointer;">
+            <input type="checkbox" id="lock-on-background" style="margin-top:3px;accent-color:#1D331B;" />
+            <span><strong style="color:#1D331B;">Lock immediately when Calmigo goes to the background</strong><br>Lock when you switch tabs, minimize the app, or leave it. You will need your PIN when you return.</span>
+          </label>
 
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
             <button type="button" class="btn-secondary" id="settings-lock-now-btn" style="flex:1; padding:8px 12px; font-size:0.78rem;">Lock Journal Now</button>
-            <button type="button" class="btn-secondary" id="view-recovery-key-btn" style="flex:1; padding:8px 12px; font-size:0.78rem;">View Recovery Key</button>
+            <button type="button" class="btn-secondary" id="view-recovery-key-btn" style="flex:1; padding:8px 12px; font-size:0.78rem;">Generate New Recovery Key</button>
           </div>
           <button type="button" class="btn-secondary" id="remove-pin-btn" style="width:100%; padding:8px 12px; font-size:0.78rem; color:var(--alert-ink); border-color:var(--alert-border);">Turn Off PIN Lock &amp; Unencrypt Journal</button>
         </div>
@@ -836,19 +838,19 @@
       <div class="settings-group">
         <h3>Backup &amp; Restore Data</h3>
         <p style="font-size:0.78rem; margin:4px 0 8px;">
-          Save a local <code>.json</code> backup of your reflections and emotional weather check-ins, or restore from an existing backup file.
+          Download a copy of your Journal and Emotional Weather records. Both backup types are saved to your device's Downloads folder. Standard backups are readable; encrypted backups require a separate password you create.
         </p>
         <p style="font-size:0.74rem; color:var(--alert-ink); margin:0 0 10px;">
-          <strong>Privacy notice:</strong> Backup files are saved outside the app on your device. If you store backups in cloud drives or shared folders, keep them in a private location. Restoring can merge with or replace your current entries.
+          <strong>Privacy notice:</strong> Standard JSON backups can be read by anyone who obtains the file. Encrypted backups are password-protected. Keep either file in a private location. Restoring can merge with or replace your current entries.
         </p>
         <div style="display:flex; flex-direction:column; gap:8px;">
-          <button type="button" class="btn-secondary" id="export-data-btn">Download Local Backup (.json)</button>
+          <button type="button" class="btn-secondary" id="export-data-btn">Standard Backup — Readable JSON</button>
+          <button type="button" class="btn-secondary" id="export-encrypted-backup-btn">Encrypted Backup — Password Protected</button>
           <button type="button" class="btn-secondary" id="import-data-btn">Preview &amp; Restore Backup (.json)</button>
         </div>
       </div>
 
       <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
-        <button type="button" class="btn-secondary" id="clear-data-btn" style="color:var(--alert-ink); border-color:var(--alert-border);">Clear All Local Data</button>
         <button type="button" class="btn-primary" id="close-settings-btn">Done</button>
       </div>
     </div>
@@ -926,6 +928,7 @@
       securityConfig: 'calmigo_security_cfg_v1',
       legacyPinHash: 'calmigo_journal_pin_hash_v1',
       weather: 'calmigo_weather_v1',
+      encryptedWeather: 'calmigo_weather_enc_v1',
       sacred: 'calmigo_sacred_enabled_v1'
     };
 
@@ -1103,6 +1106,11 @@
       return cfg.autoLockMinutes;
     }
 
+    function shouldLockOnBackground() {
+      const cfg = getSecurityConfig();
+      return Boolean(cfg && cfg.lockOnBackground);
+    }
+
     function getActiveJournals() {
       if (isEncryptionActive()) {
         return sessionDekBytes ? sessionJournalsCache : [];
@@ -1126,6 +1134,33 @@
       }
     }
 
+    function getActiveWeather() {
+      if (isEncryptionActive()) {
+        if (!sessionDekBytes) return [];
+        const encrypted = loadJSON(KEYS.encryptedWeather, null);
+        if (encrypted) return sessionWeatherCache;
+        // Legacy encrypted installations may not yet have an encrypted weather bundle.
+        return loadJSON(KEYS.weather, []);
+      }
+      return loadJSON(KEYS.weather, []);
+    }
+
+    let sessionWeatherCache = [];
+
+    async function persistWeather(nextWeather) {
+      const normalized = Array.isArray(nextWeather) ? nextWeather : [];
+      if (isEncryptionActive()) {
+        if (!sessionDekBytes) throw new Error('Unlock Calmigo before saving Emotional Weather records.');
+        const encryptedBundle = await encryptJournalsWithDek(normalized, sessionDekBytes);
+        localStorage.setItem(KEYS.encryptedWeather, JSON.stringify(encryptedBundle));
+        localStorage.removeItem(KEYS.weather);
+        sessionWeatherCache = normalized;
+      } else {
+        saveJSON(KEYS.weather, normalized);
+        localStorage.removeItem(KEYS.encryptedWeather);
+      }
+    }
+
     function isJournalCurrentlyUnlocked() {
       if (!isEncryptionActive()) return true;
       return Boolean(sessionDekBytes);
@@ -1137,6 +1172,7 @@
       }
       sessionDekBytes = null;
       sessionJournalsCache = [];
+      sessionWeatherCache = [];
       sessionRecoveryKeyPlain = null;
       editingEntryId = null;
     }
@@ -1160,14 +1196,14 @@
       }, { passive: true });
     });
 
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && isEncryptionActive() && sessionDekBytes) {
-        const mins = getAutoLockMinutes();
-        if (mins > 0 && mins <= 1) {
-          lockJournalNow('Journal locked automatically when leaving the screen.');
-        }
+    function handleBackgroundLock() {
+      if (isEncryptionActive() && sessionDekBytes && shouldLockOnBackground()) {
+        lockJournalNow('Journal locked because Calmigo went to the background.');
       }
-    });
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) handleBackgroundLock(); });
+    window.addEventListener('pagehide', handleBackgroundLock);
+    window.addEventListener('blur', () => { if (document.hidden) handleBackgroundLock(); });
 
     function syncJournalLockUI() {
       const encrypted = isEncryptionActive();
@@ -1204,9 +1240,9 @@
         pinSetupBox.style.display = 'none';
         pinManageBox.style.display = sessionRecoveryKeyPlain ? 'none' : 'block';
         recoveryDisplayBox.style.display = sessionRecoveryKeyPlain ? 'block' : 'none';
-        if (autoLockSelect) {
-          autoLockSelect.value = String(getAutoLockMinutes());
-        }
+        if (autoLockSelect) autoLockSelect.value = String(getAutoLockMinutes());
+        const backgroundToggle = document.getElementById('lock-on-background');
+        if (backgroundToggle) backgroundToggle.checked = shouldLockOnBackground();
       } else {
         protectionBadge.textContent = 'Standard Local Mode';
         protectionBadge.classList.add('warn');
@@ -1220,6 +1256,9 @@
 
       if (unlocked) {
         renderJournals();
+        renderWeather();
+      } else if (encrypted) {
+        renderWeather();
       }
     }
 
@@ -1234,6 +1273,45 @@
       showToast(message);
     }
 
+    // Failed PIN delay persists across page reloads on this browser.
+    const PIN_THROTTLE_KEY = 'calmigo_pin_throttle_v1';
+    let failedPinAttempts = 0;
+    let pinBlockedUntil = 0;
+    let pinCountdownTimer = null;
+    function readPinThrottle() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(PIN_THROTTLE_KEY) || '{}');
+        failedPinAttempts = Number.isFinite(saved.attempts) ? Math.max(0, saved.attempts) : 0;
+        pinBlockedUntil = Number.isFinite(saved.blockedUntil) ? saved.blockedUntil : 0;
+      } catch { failedPinAttempts = 0; pinBlockedUntil = 0; }
+    }
+    function savePinThrottle() {
+      localStorage.setItem(PIN_THROTTLE_KEY, JSON.stringify({ attempts: failedPinAttempts, blockedUntil: pinBlockedUntil }));
+    }
+    function updatePinCountdown() {
+      const errorEl = document.getElementById('unlock-pin-error');
+      const submitBtn = document.getElementById('unlock-pin-submit-btn');
+      const remaining = Math.max(0, Math.ceil((pinBlockedUntil - Date.now()) / 1000));
+      if (remaining > 0) {
+        submitBtn.disabled = true;
+        errorEl.textContent = `Incorrect PIN. Please wait ${remaining} second${remaining === 1 ? '' : 's'} before trying again.`;
+        return true;
+      }
+      submitBtn.disabled = false;
+      if (pinBlockedUntil) errorEl.textContent = 'You may now try again.';
+      pinBlockedUntil = 0;
+      savePinThrottle();
+      if (pinCountdownTimer) { clearInterval(pinCountdownTimer); pinCountdownTimer = null; }
+      return false;
+    }
+    function startPinCountdown() {
+      if (pinCountdownTimer) clearInterval(pinCountdownTimer);
+      updatePinCountdown();
+      if (pinBlockedUntil > Date.now()) pinCountdownTimer = setInterval(updatePinCountdown, 250);
+    }
+    readPinThrottle();
+    if (pinBlockedUntil > Date.now()) startPinCountdown();
+
     // Unlock with 4-digit PIN
     document.getElementById('unlock-pin-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1242,6 +1320,10 @@
       const enteredPin = input.value.trim();
       const cfg = getSecurityConfig();
 
+      if (pinBlockedUntil > Date.now()) {
+        startPinCountdown();
+        return;
+      }
       if (!/^\d{4}$/.test(enteredPin)) {
         errorEl.textContent = 'Please enter your 4-digit PIN.';
         return;
@@ -1255,18 +1337,38 @@
         const dekBytes = await decryptWithWrappingKey(enteredPin, cfg.wrappedByPin, true);
         const encBundle = loadJSON(KEYS.encryptedJournals, null);
         const decryptedEntries = encBundle ? await decryptJournalsWithDek(encBundle, dekBytes) : [];
+        const weatherBundle = loadJSON(KEYS.encryptedWeather, null);
+        const decryptedWeather = weatherBundle
+          ? await decryptJournalsWithDek(weatherBundle, dekBytes)
+          : loadJSON(KEYS.weather, []);
 
         sessionDekBytes = dekBytes;
         sessionJournalsCache = decryptedEntries;
+        sessionWeatherCache = decryptedWeather;
+        // Migrate older installations: encrypt existing plaintext weather records on successful unlock.
+        if (!weatherBundle && decryptedWeather.length) {
+          const encryptedWeather = await encryptJournalsWithDek(decryptedWeather, dekBytes);
+          localStorage.setItem(KEYS.encryptedWeather, JSON.stringify(encryptedWeather));
+          localStorage.removeItem(KEYS.weather);
+        }
+        failedPinAttempts = 0;
+        pinBlockedUntil = 0;
+        savePinThrottle();
+        if (pinCountdownTimer) { clearInterval(pinCountdownTimer); pinCountdownTimer = null; }
+        document.getElementById('unlock-pin-submit-btn').disabled = false;
         input.value = '';
         errorEl.textContent = '';
         resetIdleTimer();
         syncJournalLockUI();
         showToast('Journal unlocked.');
       } catch {
-        errorEl.textContent = 'That PIN did not match. Please try again or use your Recovery Key.';
+        failedPinAttempts++;
+        const delaySeconds = Math.min(30, Math.pow(2, Math.min(failedPinAttempts - 1, 5)));
+        pinBlockedUntil = Date.now() + delaySeconds * 1000;
+        savePinThrottle();
+        errorEl.textContent = `That PIN did not match. Please wait ${delaySeconds} seconds before trying again. You can also use your Recovery Key.`;
         input.value = '';
-        input.focus();
+        startPinCountdown();
       }
     });
 
@@ -1310,6 +1412,8 @@
         const dekBytes = await decryptWithWrappingKey(normalizedKey, cfg.wrappedByRecovery, true);
         const encBundle = loadJSON(KEYS.encryptedJournals, null);
         const decryptedEntries = encBundle ? await decryptJournalsWithDek(encBundle, dekBytes) : [];
+        const weatherBundle = loadJSON(KEYS.encryptedWeather, null);
+        const decryptedWeather = weatherBundle ? await decryptJournalsWithDek(weatherBundle, dekBytes) : loadJSON(KEYS.weather, []);
 
         const rewrappedForNewPin = await encryptWithWrappingKey(nextPin, dekBytes);
         const updatedConfig = {
@@ -1321,7 +1425,17 @@
         saveJSON(KEYS.securityConfig, updatedConfig);
         sessionDekBytes = dekBytes;
         sessionJournalsCache = decryptedEntries;
+        sessionWeatherCache = decryptedWeather;
+        if (!weatherBundle && decryptedWeather.length) {
+          localStorage.setItem(KEYS.encryptedWeather, JSON.stringify(await encryptJournalsWithDek(decryptedWeather, dekBytes)));
+          localStorage.removeItem(KEYS.weather);
+        }
 
+        failedPinAttempts = 0;
+        pinBlockedUntil = 0;
+        savePinThrottle();
+        if (pinCountdownTimer) { clearInterval(pinCountdownTimer); pinCountdownTimer = null; }
+        document.getElementById('unlock-pin-submit-btn').disabled = false;
         keyInput.value = '';
         newPinInput.value = '';
         confirmPinInput.value = '';
@@ -1336,20 +1450,6 @@
       }
     });
 
-    document.getElementById('reset-locked-journal-btn').addEventListener('click', () => {
-      const ok = confirm(
-        'Reset Local Journal Data?\n\nWithout your PIN or Recovery Key, encrypted entries on this device cannot be read. Resetting will erase the locked journal data so you can start fresh.'
-      );
-      if (!ok) return;
-      clearSensitiveSessionMemory();
-      localStorage.removeItem(KEYS.encryptedJournals);
-      localStorage.removeItem(KEYS.journals);
-      localStorage.removeItem(KEYS.securityConfig);
-      localStorage.removeItem(KEYS.legacyPinHash);
-      document.getElementById('forgot-pin-panel').style.display = 'none';
-      syncJournalLockUI();
-      showToast('Local journal data has been reset.');
-    });
 
     // Enable Encrypted PIN Lock + Generate One-Time Recovery Key
     document.getElementById('save-pin-btn').addEventListener('click', async () => {
@@ -1372,28 +1472,52 @@
 
       try {
         const existingPlainEntries = loadJSON(KEYS.journals, []);
+        const existingWeather = loadJSON(KEYS.weather, []);
+        const previous = {
+          config: localStorage.getItem(KEYS.securityConfig),
+          journals: localStorage.getItem(KEYS.journals),
+          encryptedJournals: localStorage.getItem(KEYS.encryptedJournals),
+          weather: localStorage.getItem(KEYS.weather),
+          encryptedWeather: localStorage.getItem(KEYS.encryptedWeather)
+        };
         const dekBytes = await generateRawDekBytes();
         const recoveryKey = generateRecoveryKey();
 
         const wrappedByPin = await encryptWithWrappingKey(p1, dekBytes);
         const wrappedByRecovery = await encryptWithWrappingKey(recoveryKey, dekBytes);
         const encryptedEntries = await encryptJournalsWithDek(existingPlainEntries, dekBytes);
+        const encryptedWeather = await encryptJournalsWithDek(existingWeather, dekBytes);
 
         const nextConfig = {
           enabled: true,
           autoLockMinutes: 5,
+          lockOnBackground: false,
           wrappedByPin,
           wrappedByRecovery,
           createdAt: new Date().toISOString()
         };
 
-        saveJSON(KEYS.securityConfig, nextConfig);
-        localStorage.setItem(KEYS.encryptedJournals, JSON.stringify(encryptedEntries));
-        localStorage.removeItem(KEYS.journals);
-        localStorage.removeItem(KEYS.legacyPinHash);
+        try {
+          localStorage.setItem(KEYS.encryptedJournals, JSON.stringify(encryptedEntries));
+          localStorage.setItem(KEYS.encryptedWeather, JSON.stringify(encryptedWeather));
+          localStorage.removeItem(KEYS.journals);
+          localStorage.removeItem(KEYS.weather);
+          localStorage.removeItem(KEYS.legacyPinHash);
+          // Write config last: it marks the completed encryption setup.
+          saveJSON(KEYS.securityConfig, nextConfig);
+        } catch (writeError) {
+          const restore = (key, value) => value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value);
+          restore(KEYS.securityConfig, previous.config);
+          restore(KEYS.journals, previous.journals);
+          restore(KEYS.encryptedJournals, previous.encryptedJournals);
+          restore(KEYS.weather, previous.weather);
+          restore(KEYS.encryptedWeather, previous.encryptedWeather);
+          throw writeError;
+        }
 
         sessionDekBytes = dekBytes;
         sessionJournalsCache = existingPlainEntries;
+        sessionWeatherCache = existingWeather;
         sessionRecoveryKeyPlain = recoveryKey;
 
         document.getElementById('new-pin-input').value = '';
@@ -1462,10 +1586,10 @@
     document.getElementById('view-recovery-key-btn').addEventListener('click', async () => {
       const cfg = getSecurityConfig();
       if (!cfg || !cfg.wrappedByRecovery) return;
-      const pinCheck = prompt('Enter your current 4-digit PIN to view your Recovery Key:');
+      const pinCheck = prompt('Enter your current 4-digit PIN to generate a NEW Recovery Key. Your old Recovery Key will stop working:');
       if (pinCheck === null) return;
       try {
-        // Verify PIN can unlock DEK
+        // Verify PIN can unlock DEK. This creates a new key; it cannot reveal the old one.
         await decryptWithWrappingKey(pinCheck.trim(), cfg.wrappedByPin, true);
         // Note: Recovery Key itself is wrapped with recovery secret, so we generate a fresh recovery wrap or guide user
         const freshRecoveryKey = generateRecoveryKey();
@@ -1480,7 +1604,7 @@
         document.getElementById('generated-recovery-key-text').textContent = freshRecoveryKey;
         document.getElementById('confirm-saved-key-checkbox').checked = false;
         syncJournalLockUI();
-        showToast('A new Recovery Key has been generated. Please save it carefully.');
+        showToast('New Recovery Key generated. The previous key no longer works. Save this new key now.');
       } catch {
         showToast('Incorrect PIN. Could not display Recovery Key.');
       }
@@ -1494,6 +1618,13 @@
       saveJSON(KEYS.securityConfig, { ...cfg, autoLockMinutes: mins });
       resetIdleTimer();
       showToast(mins > 0 ? `Auto-lock set to ${mins} ${mins === 1 ? 'minute' : 'minutes'}.` : 'Auto-lock set to manual only.');
+    });
+
+    document.getElementById('lock-on-background').addEventListener('change', (e) => {
+      const cfg = getSecurityConfig();
+      if (!cfg) return;
+      saveJSON(KEYS.securityConfig, { ...cfg, lockOnBackground: e.target.checked });
+      showToast(e.target.checked ? 'Immediate background lock enabled.' : 'Immediate background lock disabled.');
     });
 
     // Manual Lock Buttons
@@ -1515,9 +1646,13 @@
         const dekBytes = await decryptWithWrappingKey(currentPin.trim(), cfg.wrappedByPin, true);
         const encBundle = loadJSON(KEYS.encryptedJournals, null);
         const plainEntries = encBundle ? await decryptJournalsWithDek(encBundle, dekBytes) : [];
+        const weatherBundle = loadJSON(KEYS.encryptedWeather, null);
+        const plainWeather = weatherBundle ? await decryptJournalsWithDek(weatherBundle, dekBytes) : loadJSON(KEYS.weather, []);
 
         saveJSON(KEYS.journals, plainEntries);
+        saveJSON(KEYS.weather, plainWeather);
         localStorage.removeItem(KEYS.encryptedJournals);
+        localStorage.removeItem(KEYS.encryptedWeather);
         localStorage.removeItem(KEYS.securityConfig);
         clearSensitiveSessionMemory();
         clearTimeout(idleTimerId);
@@ -1874,11 +2009,12 @@
       });
     });
 
-    document.getElementById('record-welcome-weather').addEventListener('click', () => {
+    document.getElementById('record-welcome-weather').addEventListener('click', async () => {
       if (!selectedWeather) { showToast('Choose your inner weather first.'); return; }
       const note = weatherNoteInput.value.trim();
       checkCrisisSafety(note);
-      const logs = loadJSON(KEYS.weather, []);
+      if (isEncryptionActive() && !isJournalCurrentlyUnlocked()) { showToast('Unlock your Journal first to save your encrypted Emotional Weather records.'); return; }
+      const logs = getActiveWeather();
       const now = new Date();
       const todayKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
       const filtered = logs.filter(item => item.dayKey !== todayKey);
@@ -1891,7 +2027,7 @@
         recordedAt: now.toISOString()
       });
       try {
-        saveJSON(KEYS.weather, filtered.slice(0,365));
+        await persistWeather(filtered.slice(0,365));
         weatherNoteInput.value = '';
         renderWeather();
         showToast("Today's emotional weather has been saved on this device.");
@@ -1910,7 +2046,15 @@
     });
 
     function renderWeather() {
-      const logs = loadJSON(KEYS.weather, []);
+      if (isEncryptionActive() && !isJournalCurrentlyUnlocked()) {
+        document.getElementById('current-weather-title').textContent = 'Emotional Weather is locked';
+        document.getElementById('current-weather-note').textContent = 'Unlock your Journal to view your private check-ins.';
+        document.getElementById('weather-history-grid').innerHTML = '';
+        document.getElementById('weather-log-list').innerHTML = '';
+        document.getElementById('weather-insight-text').textContent = 'Your Emotional Weather records are protected while your Journal is locked.';
+        return;
+      }
+      const logs = getActiveWeather();
       const grid = document.getElementById('weather-history-grid');
       const logList = document.getElementById('weather-log-list');
       const insightEl = document.getElementById('weather-insight-text');
@@ -2097,7 +2241,6 @@
     const settingsModal = document.getElementById('settings-modal');
     const restorePreviewModal = document.getElementById('restore-preview-modal');
 
-    document.getElementById('open-support-btn').addEventListener('click', () => supportModal.classList.add('open'));
     document.getElementById('close-support-btn').addEventListener('click', () => supportModal.classList.remove('open'));
     document.getElementById('open-settings-btn').addEventListener('click', () => {
       syncJournalLockUI();
@@ -2119,31 +2262,46 @@
       }
     });
 
-    // Export (Download Backup) with clear confirmation
-    document.getElementById('export-data-btn').addEventListener('click', () => {
-      if (isEncryptionActive() && !isJournalCurrentlyUnlocked()) {
-        showToast('Please unlock My Quiet Journal first to include your reflections in a backup.');
-        return;
-      }
-      const filename = `calmigo-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      const payload = {
-        app: 'CALMIGO',
-        schemaVersion: 3,
-        exportedAt: new Date().toISOString(),
+    // Backup helpers: standard JSON is readable; encrypted backup is password-protected.
+    function buildBackupPayload() {
+      if (isEncryptionActive() && !isJournalCurrentlyUnlocked()) throw new Error('Unlock your Journal before creating a backup.');
+      return {
+        app: 'CALMIGO', schemaVersion: 4, exportedAt: new Date().toISOString(),
         sacredEnabled: localStorage.getItem(KEYS.sacred) === 'true',
-        journals: getActiveJournals(),
-        weather: loadJSON(KEYS.weather, [])
+        journals: getActiveJournals(), weather: getActiveWeather()
       };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(`Backup saved (${filename}). Keep it in a safe, private place.`);
+    }
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob); const a = document.createElement('a');
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    document.getElementById('export-data-btn').addEventListener('click', () => {
+      try {
+        const payload = buildBackupPayload();
+        const filename = `calmigo-standard-backup-${new Date().toISOString().slice(0,10)}.json`;
+        downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), filename);
+        showToast('Standard backup downloaded. Reminder: this file is readable by anyone who obtains it.');
+      } catch (err) { showToast(err.message || 'Unable to create backup.'); }
+    });
+    document.getElementById('export-encrypted-backup-btn').addEventListener('click', async () => {
+      try {
+        const payload = buildBackupPayload();
+        const password = prompt('Create a strong password for this encrypted backup (use at least 12 characters). Do not use your 4-digit PIN.');
+        if (password === null) return;
+        if (password.length < 12) { showToast('Please use a backup password with at least 12 characters.'); return; }
+        const confirmPassword = prompt('Enter the encrypted backup password one more time to confirm it:');
+        if (confirmPassword === null) return;
+        if (password !== confirmPassword) { showToast('The passwords do not match. No backup was created.'); return; }
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await deriveWrappingKey(password, salt);
+        const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(payload)));
+        const envelope = { app: 'CALMIGO_ENCRYPTED_BACKUP', schemaVersion: 1, kdf: 'PBKDF2-SHA-256', iterations: PBKDF2_ITERATIONS, salt: bytesToBase64(salt), iv: bytesToBase64(iv), ciphertext: bytesToBase64(new Uint8Array(cipher)) };
+        const filename = `calmigo-encrypted-backup-${new Date().toISOString().slice(0,10)}.json`;
+        downloadBlob(new Blob([JSON.stringify(envelope, null, 2)], { type: 'application/json' }), filename);
+        showToast('Encrypted backup downloaded. Keep its password safe; it cannot be recovered for you.');
+      } catch (err) { showToast(err.message || 'Unable to create encrypted backup.'); }
     });
 
     // Staged Backup Validation, Preview & Atomic Restore
@@ -2244,20 +2402,27 @@
       restoreFileInput.click();
     });
 
-    restoreFileInput.addEventListener('change', (event) => {
+    restoreFileInput.addEventListener('change', async (event) => {
       const file = event.target.files[0];
       if (!file) return;
 
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = async (e) => {
         try {
-          const validated = validateAndSanitizeBackup(String(e.target.result || ''));
+          let rawText = String(e.target.result || '');
+          const parsed = JSON.parse(rawText);
+          if (parsed && parsed.app === 'CALMIGO_ENCRYPTED_BACKUP') {
+            const password = prompt('Enter the password used when this encrypted backup was created:');
+            if (password === null) return;
+            const key = await deriveWrappingKey(password, base64ToBytes(parsed.salt));
+            const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: base64ToBytes(parsed.iv) }, key, base64ToBytes(parsed.ciphertext));
+            rawText = new TextDecoder().decode(plain);
+          }
+          const validated = validateAndSanitizeBackup(rawText);
           openRestorePreview(validated, file.name);
         } catch (err) {
-          showToast(err && err.message ? err.message : 'Unable to read backup file. No changes were made.');
-        } finally {
-          restoreFileInput.value = '';
-        }
+          showToast(err && err.name === 'OperationError' ? 'Wrong backup password or damaged encrypted backup. No changes were made.' : (err && err.message ? err.message : 'Unable to read backup file. No changes were made.'));
+        } finally { restoreFileInput.value = ''; }
       };
       reader.onerror = () => {
         showToast('Could not read the selected file. No changes were made.');
@@ -2306,7 +2471,7 @@
           .slice(0, 365);
         addedWeatherCount = nextWeather.length;
       } else {
-        const existingWeather = loadJSON(KEYS.weather, []);
+        const existingWeather = getActiveWeather();
         const weatherMap = new Map(existingWeather.map(w => [w.dayKey, w]));
         pendingRestoreBundle.weather.forEach(item => {
           if (!weatherMap.has(item.dayKey)) {
@@ -2319,9 +2484,11 @@
           .slice(0, 365);
       }
 
+      const previousJournals = getActiveJournals();
+      const previousWeather = getActiveWeather();
       try {
         await persistJournals(nextJournals);
-        saveJSON(KEYS.weather, nextWeather);
+        await persistWeather(nextWeather);
         if (typeof pendingRestoreBundle.sacredEnabled === 'boolean') {
           localStorage.setItem(KEYS.sacred, String(pendingRestoreBundle.sacredEnabled));
           applySacredPreference();
@@ -2337,27 +2504,17 @@
         const actionWord = strategy === 'replace' ? 'Replaced with' : 'Merged';
         showToast(`Restore complete (${actionWord}: ${addedJournalsCount} journal ${addedJournalsCount === 1 ? 'entry' : 'entries'}, ${addedWeatherCount} weather ${addedWeatherCount === 1 ? 'log' : 'logs'}).`);
       } catch {
-        showToast('Restore did not complete. Your previous data remains intact.');
+        // Best-effort rollback if one of the storage writes fails midway.
+        try {
+          await persistJournals(previousJournals);
+          await persistWeather(previousWeather);
+        } catch (rollbackError) {
+          console.error('Calmigo restore rollback could not complete:', rollbackError);
+        }
+        showToast('Restore could not be completed. Calmigo attempted to keep your previous data. Please check your records before trying again.');
       }
     });
 
-    document.getElementById('clear-data-btn').addEventListener('click', () => {
-      if (confirm('Remove all saved journal entries, emotional weather logs, encryption keys, and PIN lock from this browser?')) {
-        clearSensitiveSessionMemory();
-        clearTimeout(idleTimerId);
-        idleTimerId = null;
-        localStorage.removeItem(KEYS.journals);
-        localStorage.removeItem(KEYS.encryptedJournals);
-        localStorage.removeItem(KEYS.securityConfig);
-        localStorage.removeItem(KEYS.legacyPinHash);
-        localStorage.removeItem(KEYS.weather);
-        syncJournalLockUI();
-        renderJournals();
-        renderWeather();
-        settingsModal.classList.remove('open');
-        showToast('All local data cleared.');
-      }
-    });
 
     // Initial Render
     syncJournalLockUI();
