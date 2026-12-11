@@ -1,0 +1,2667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1D331B" />
+  <meta name="description" content="Calmigo — a gentle companion for emotional awareness, reflection, and everyday wellness." />
+  <link rel="manifest" href="manifest.json" />
+  <title>Calmigo | Your Emotional Wellness Companion</title>
+  <style>
+    :root {
+      --cream: #f7f5ef;
+      --paper: #fffefa;
+      --sage: #1D331B;
+      --sage-dark: #1D331B;
+      --sage-pale: #e8ede6;
+      --ink: #1D331B;
+      --muted: #556154;
+      --line: #e5e6de;
+      --sand: #eee6d9;
+      --alert-bg: #fdf6f4;
+      --alert-border: #e5c6be;
+      --alert-ink: #7d3c2e;
+      --shadow: 0 12px 36px rgba(29, 51, 27, 0.07);
+      --radius: 20px;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 92px;
+    }
+
+    h1, h2, h3, .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.025em; margin-top: 0; color: #1D331B; }
+    p { margin-top: 0; color: var(--muted); }
+    button, input, textarea, select { font: inherit; }
+
+    /* App Shell */
+    .app-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(247, 245, 239, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      width: 90%; max-width: 1440px; margin: 0 auto; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1D331B; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid #1D331B;
+      display: grid; place-items: center; color: #1D331B; flex-shrink: 0;
+    }
+    .brand-title strong { display: block; font-size: 0.95rem; letter-spacing: -0.01em; color: #1D331B; }
+    .brand-title small { display: block; font-size: 0.68rem; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .pill-btn {
+      border: 1px solid var(--line); background: var(--paper); color: #1D331B;
+      border-radius: 999px; padding: 7px 13px; font-size: 0.76rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .pill-btn:hover { background: var(--sage-pale); }
+    .pill-btn.support { border-color: var(--alert-border); background: var(--alert-bg); color: var(--alert-ink); }
+    .pill-btn.danger { border-color: var(--alert-border); color: var(--alert-ink); }
+    .pill-btn.danger:hover { background: var(--alert-bg); }
+
+    .main-wrap { width: 90%; max-width: 1440px; margin: 0 auto; padding: 22px 18px 28px; }
+    .view { display: none; animation: fadeIn 0.25s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: #1D331B; margin-bottom: 8px;
+    }
+    .eyebrow::before { content: ""; width: 18px; height: 1px; background: #1D331B; }
+
+    .card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .card.soft { background: var(--sage-pale); border-color: #d6e0d4; box-shadow: none; }
+    .card.sand { background: var(--sand); border-color: #e0d5c3; box-shadow: none; }
+    .card.notice {
+      background: var(--alert-bg); border-color: var(--alert-border); box-shadow: none;
+    }
+    .card.notice h4, .card.notice p, .card.notice li { color: var(--alert-ink); }
+
+    .btn-primary {
+      background: #1D331B; color: #fff; border: 0; border-radius: 999px;
+      padding: 12px 22px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-primary:hover { background: #142412; }
+    .btn-secondary {
+      background: transparent; color: #1D331B; border: 1px solid #1D331B;
+      border-radius: 999px; padding: 10px 18px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-secondary:hover { background: var(--sage-pale); }
+
+    /* Weather Selector */
+    .weather-welcome { text-align:center; padding-top:30px; }
+    .weather-welcome h1 { font-size:clamp(2rem,4vw,3rem); margin-bottom:8px; }
+    .weather-choice-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin:24px 0; }
+    .weather-choice { min-height:150px; border:1px solid var(--line); border-radius:22px; background:var(--paper); padding:16px 10px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; transition:transform .18s,box-shadow .18s,border-color .18s; }
+    .weather-choice:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
+    .weather-choice.selected { border:2px solid var(--sage); background:var(--sage-pale); }
+    .weather-choice .weather-face { font-size:2.7rem; line-height:1.2; margin-bottom:8px; }
+    .weather-choice strong { color:var(--ink); font-size:.9rem; }
+    .weather-choice small { color:var(--muted); font-size:.7rem; text-align:center; }
+    #weather-confirmation { display:none; text-align:left; max-width:760px; margin:0 auto; }
+    #weather-confirmation.visible { display:block; animation:fadeIn .25s ease; }
+    .selected-weather-summary { display:flex; align-items:center; gap:12px; padding:12px 14px; background:var(--sage-pale); border-radius:14px; margin-bottom:14px; }
+    .selected-weather-summary .weather-face { font-size:2.2rem; }
+    .autosave-note { font-size:.72rem; color:var(--muted); margin-top:8px; }
+    @media(max-width:700px) { .weather-choice-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .weather-choice:last-child { grid-column:1/-1; } }
+
+    /* Journal Modes & Inputs */
+    .mode-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .mode-pill {
+      border: 1px solid var(--line); background: var(--cream); color: var(--muted);
+      border-radius: 999px; padding: 7px 14px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .mode-pill.active { background: #1D331B; color: #fff; border-color: #1D331B; }
+
+    label.field-label { display: block; font-size: 0.78rem; font-weight: 650; color: #1D331B; margin-bottom: 6px; }
+    textarea, input[type="text"], input[type="password"], select {
+      width: 100%; border: 1px solid #d5d9cf; border-radius: 14px; background: var(--cream);
+      padding: 12px 14px; color: #1D331B; font-size: 0.92rem; line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    textarea { resize: vertical; }
+    #journal-text { min-height: 50vh; height: 50vh; max-height: 75vh; }
+    textarea:focus, input[type="text"]:focus, input[type="password"]:focus, select:focus {
+      outline: 2px solid #1D331B; background: #fff;
+    }
+
+    .emotion-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tag-btn {
+      border: 1px solid #d7ddd4; background: var(--paper); color: var(--muted);
+      border-radius: 999px; padding: 5px 12px; font-size: 0.75rem; cursor: pointer;
+    }
+    .tag-btn.active { background: var(--sage-pale); border-color: #1D331B; color: #1D331B; font-weight: 650; }
+
+    .entry-item { border-top: 1px solid var(--line); padding: 16px 0; }
+    .entry-item:first-child { border-top: 0; padding-top: 4px; }
+    .entry-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 0.74rem; color: var(--muted); margin-bottom: 6px;
+    }
+    .entry-meta strong { color: #1D331B; }
+    .entry-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .badge {
+      display: inline-block; background: var(--sage-pale); color: #1D331B;
+      padding: 2px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 650;
+    }
+    .badge.warn { background: var(--alert-bg); color: var(--alert-ink); }
+
+    /* Inline Edit Box */
+    .edit-box {
+      background: var(--cream); border: 1px solid #1D331B; border-radius: 16px;
+      padding: 14px; margin-top: 8px;
+    }
+    .edit-box textarea { background: #fff; margin-bottom: 10px; }
+    .edit-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+    .edit-tags .tag-btn { padding: 4px 10px; font-size: 0.7rem; }
+
+    /* PIN Lock Screen & Security Settings */
+    .journal-lock-card {
+      text-align: center;
+      max-width: 460px;
+      margin: 28px auto;
+      padding: 32px 24px;
+    }
+    .pin-input-field {
+      text-align: center;
+      font-size: 1.5rem !important;
+      letter-spacing: 0.45em;
+      font-weight: 700;
+      max-width: 220px;
+      margin: 14px auto !important;
+      display: block;
+    }
+    .pin-error-text {
+      color: var(--alert-ink);
+      font-size: 0.8rem;
+      min-height: 1.2em;
+      margin-bottom: 10px;
+    }
+    .settings-group {
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+    }
+    .settings-group h3 {
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+      font-family: var(--sans);
+      font-weight: 700;
+    }
+    .pin-setup-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .pin-setup-row input {
+      margin-bottom: 0;
+      text-align: center;
+      letter-spacing: 0.3em;
+      font-weight: 700;
+    }
+
+    .pros-cons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0 12px;
+    }
+    .pros-cons-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 0.78rem;
+    }
+    .pros-cons-box strong {
+      display: block;
+      color: #1D331B;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+    }
+    .pros-cons-box ul {
+      margin: 0;
+      padding-left: 16px;
+      color: var(--muted);
+    }
+    .pros-cons-box li { margin-bottom: 4px; }
+    .pros-cons-box li:last-child { margin-bottom: 0; }
+
+    .recovery-key-box {
+      background: var(--paper);
+      border: 1.5px solid #1D331B;
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+      text-align: center;
+    }
+    .recovery-key-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #1D331B;
+      background: var(--sage-pale);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 8px 0 10px;
+      word-break: break-all;
+    }
+
+    .preview-summary-box {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+      font-size: 0.82rem;
+    }
+    .preview-summary-box p { margin-bottom: 6px; color: #1D331B; }
+    .preview-summary-box p:last-child { margin-bottom: 0; }
+
+    /* Weather History Strip */
+    .history-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 12px; }
+    .day-box {
+      background: var(--cream); border: 1px solid var(--line); border-radius: 12px;
+      padding: 8px 4px; text-align: center;
+    }
+    .day-box small { display: block; font-size: 0.62rem; color: var(--muted); }
+    .day-box span { font-size: 1.25rem; display: block; margin-top: 2px; }
+    .weather-log-list { margin-top: 16px; display: grid; gap: 9px; }
+    .weather-log-item { padding: 12px 14px; border-radius: 14px; background: var(--cream); border: 1px solid var(--line); }
+    .weather-log-head { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px; color:#1D331B; font-size:.84rem; font-weight:650; }
+    .weather-log-note { margin:0; font-size:.84rem; color:var(--muted); overflow-wrap:anywhere; }
+
+    /* Calm Moments & Breathing Circle */
+    .breath-stage {
+      text-align: center; padding: 26px 16px; background: var(--sage-pale);
+      border-radius: 22px; margin: 14px 0;
+    }
+    .breath-circle {
+      width: 132px; height: 132px; border-radius: 50%; margin: 0 auto 16px;
+      background: #1D331B; color: #fff; display: grid; place-items: center;
+      font-family: var(--serif); font-size: 1.15rem;
+      transition: transform 4s ease-in-out, background 1s ease;
+      box-shadow: 0 14px 35px rgba(29, 51, 27, 0.25);
+    }
+    .breath-circle.expand { transform: scale(1.24); background: #2c4a29; }
+    .breath-circle.hold { transform: scale(1.24); background: #1D331B; }
+    .breath-circle.shrink { transform: scale(0.95); background: #142412; }
+
+    /* Quiet Stories */
+    .stories-library { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap:14px; align-items:start; }
+    .story-card { margin:0; padding:0; overflow:hidden; }
+    .story-card details { padding:18px 20px; }
+    .story-card summary { list-style:none; cursor:pointer; }
+    .story-card summary::-webkit-details-marker { display:none; }
+    .story-card summary:focus-visible { outline:2px solid #1D331B; outline-offset:5px; border-radius:8px; }
+    .story-card .story-title-row { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .story-card .story-title-row h2 { margin:10px 0 6px; font-size:1.45rem; }
+    .story-card .story-teaser { font-size:.85rem; margin:0; }
+    .story-card .read-label { display:inline-flex; margin-top:14px; font-size:.78rem; font-weight:700; color:#1D331B; }
+    .story-card details[open] .read-label::after { content:"  − Close story"; }
+    .story-card details:not([open]) .read-label::after { content:"  + Read story"; }
+    .story-card .story-content { margin-top:18px; }
+    .story-block { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .story-block:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+    .story-block h4 {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: #1D331B; margin: 0 0 6px;
+    }
+
+    /* Gentle Footer Reminder */
+    .gentle-footer {
+      text-align: center; margin-top: 28px; padding: 18px 12px;
+      border-top: 1px solid var(--line);
+    }
+    .gentle-footer p.serif { font-size: 1.12rem; color: #1D331B; margin-bottom: 6px; }
+    .gentle-footer small { display: block; font-size: 0.72rem; color: var(--muted); max-width: 520px; margin: 0 auto; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 25;
+      background: rgba(255, 254, 250, 0.96); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    }
+    .nav-tabs {
+      width: 90%; max-width: 1440px; margin: 0 auto; display: flex; justify-content: space-around; gap: 4px;
+    }
+    .tab-btn {
+      flex: 1; border: 0; background: transparent; color: var(--muted);
+      padding: 6px 4px; border-radius: 14px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 0.68rem; font-weight: 600;
+    }
+    .tab-btn svg { width: 20px; height: 20px; }
+    .tab-btn.active { color: #1D331B; background: var(--sage-pale); font-weight: 700; }
+    .tab-btn.hidden { display: none; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50; background: rgba(29, 51, 27, 0.55);
+      display: none; place-items: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      background: var(--paper); border-radius: 24px; max-width: 560px; width: 100%;
+      padding: 24px; max-height: 88vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.2);
+    }
+
+    /* Gentle Toast Notification */
+    .toast {
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(10px);
+      background: #1D331B; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 500; opacity: 0; pointer-events: none; z-index: 60;
+      transition: opacity 0.25s ease, transform 0.25s ease; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      max-width: calc(100% - 32px); text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 640px) {
+      .pros-cons-grid { grid-template-columns: 1fr; }
+      .pin-setup-row { flex-direction: column; }
+    }
+
+    @media (max-width: 520px) {
+      .main-wrap, .header-inner, .nav-tabs { width: 100%; }
+      .main-wrap { padding-left: 14px; padding-right: 14px; }
+      .header-inner { padding-left: 14px; padding-right: 14px; }
+      .weather-grid { grid-template-columns: repeat(3, 1fr); }
+      .history-grid { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" title="Back to TheCalmCollectivePH">
+        <span class="brand-mark" aria-hidden="true" style="border:0;border-radius:0;width:40px;height:40px;">
+          <img src="./logo.png" alt="Calmigo logo" style="width:40px;height:40px;object-fit:contain;" onerror="this.style.display='none';" />
+        </span>
+        <span class="brand-title">
+          <strong>CALMIGO</strong>
+          <small id="offline-status">Saved in this browser</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="pill-btn" id="open-settings-btn" type="button">Settings</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- FIRST SCREEN: EMOTIONAL WEATHER -->
+    <section class="view active weather-welcome" id="view-weather-start">
+      <span class="eyebrow">A MOMENT OF AWARENESS</span>
+      <h1>How is your inner weather today?</h1>
+      <p>Choose the weather that feels closest to what is happening within you.<br>Every kind of weather is welcome here.</p>
+      <div class="weather-choice-grid" id="welcome-weather-selector">
+        <button type="button" class="weather-choice" data-weather="Sunny" data-emoji="☀️"><span class="weather-face">☀️</span><strong>Sunny</strong><small>Calm, light, hopeful</small></button>
+        <button type="button" class="weather-choice" data-weather="Partly Cloudy" data-emoji="⛅"><span class="weather-face">⛅</span><strong>Partly Cloudy</strong><small>Mixed or changing feelings</small></button>
+        <button type="button" class="weather-choice" data-weather="Rainy" data-emoji="🌧️"><span class="weather-face">🌧️</span><strong>Rainy</strong><small>Low, sad, or heavy</small></button>
+        <button type="button" class="weather-choice" data-weather="Stormy" data-emoji="⛈️"><span class="weather-face">⛈️</span><strong>Stormy</strong><small>Overwhelmed or intense</small></button>
+        <button type="button" class="weather-choice" data-weather="Foggy" data-emoji="🌫️"><span class="weather-face">🌫️</span><strong>Foggy</strong><small>Unclear or mentally tired</small></button>
+      </div>
+      <div class="card" id="weather-confirmation">
+        <span class="badge">Your check-in</span>
+        <div class="selected-weather-summary"><span class="weather-face" id="selected-weather-emoji">☀️</span><div><strong id="selected-weather-name">Sunny</strong><p style="margin:2px 0 0;font-size:.8rem;">You can change this selection before recording.</p></div></div>
+        <label class="field-label" for="welcome-weather-note">A brief note about today's weather (Optional)</label>
+        <textarea id="welcome-weather-note" rows="3" placeholder="What might be contributing to how you feel today?"></textarea>
+        <button type="button" class="btn-primary" id="record-welcome-weather" style="width:100%;">Record Today's Weather</button>
+        <p class="autosave-note">Your check-in is saved on this device when you record it.</p>
+      </div>
+      <div class="gentle-footer"><p class="serif">You don't have to feel a certain way to belong here.</p><small>Calmigo supports emotional awareness and reflection. It is not a diagnostic or emergency service and does not replace professional care.</small></div>
+    </section>
+
+    <!-- SECTION A: MY JOURNAL -->
+    <section class="view" id="view-journal">
+      <!-- Locked Gate (shown when PIN + AES-GCM encryption is enabled and locked) -->
+      <div class="card journal-lock-card" id="journal-lock-gate" style="display:none;">
+        <span class="badge">Encrypted Space Protected</span>
+        <h2 style="margin:12px 0 6px; font-size:1.65rem;">My Quiet Journal is Locked</h2>
+        <p style="font-size:0.86rem;">Enter your 4-digit PIN to decrypt and read or write your reflections.</p>
+
+        <form id="unlock-pin-form" autocomplete="off">
+          <input type="password" id="unlock-pin-input" class="pin-input-field" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" aria-label="Enter 4-digit PIN" />
+          <div id="unlock-pin-error" class="pin-error-text" role="alert"></div>
+          <button type="submit" id="unlock-pin-submit-btn" class="btn-primary" style="width:100%;">Unlock Journal</button>
+        </form>
+
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--line);">
+          <button type="button" class="pill-btn" id="open-forgot-pin-btn" style="font-size:0.76rem;">Forgot your PIN?</button>
+        </div>
+
+        <!-- Forgot PIN Recovery Panel -->
+        <div id="forgot-pin-panel" style="display:none; text-align:left; margin-top:14px; background:var(--cream); border:1px solid var(--line); border-radius:16px; padding:14px;">
+          <h3 style="font-size:0.92rem; font-family:var(--sans); font-weight:700; margin-bottom:6px;">Recover Access with Your Recovery Key</h3>
+          <p style="font-size:0.78rem; margin-bottom:10px;">
+            Enter the Recovery Key you saved when you set up your PIN (for example, <code>CALM-XXXX-XXXX-XXXX</code>), then set a new 4-digit PIN.
+          </p>
+          <label class="field-label" for="recovery-key-input" style="font-size:0.74rem;">Saved Recovery Key</label>
+          <input type="text" id="recovery-key-input" placeholder="CALM-XXXX-XXXX-XXXX" autocomplete="off" style="margin-bottom:8px; font-family:monospace; text-transform:uppercase;" />
+          <div class="pin-setup-row" style="margin-top:0; margin-bottom:8px;">
+            <input type="password" id="recovery-new-pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="New 4-digit PIN" aria-label="New 4-digit PIN" />
+            <input type="password" id="recovery-confirm-pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Confirm PIN" aria-label="Confirm new 4-digit PIN" />
+          </div>
+          <div id="recovery-error-text" class="pin-error-text" role="alert"></div>
+          <button type="button" class="btn-primary" id="submit-recovery-key-btn" style="width:100%; padding:10px 16px; font-size:0.82rem;">Unlock &amp; Set New PIN</button>
+
+          <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--line);">
+            <p style="font-size:0.74rem; margin-bottom:8px;">
+              <strong>Don't have your Recovery Key?</strong> Because your journal is encrypted on this device, Calmigo cannot bypass the lock or recreate a lost Recovery Key. If both your PIN and Recovery Key are unavailable, your encrypted records may no longer be accessible. Your data will not be erased automatically.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unlocked Journal Content -->
+      <div id="journal-unlocked-area">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+          <div>
+            <span class="eyebrow">My Quiet Journal</span>
+            <h1 style="font-size: 2rem; margin-bottom: 6px;">A safe page to pause and be honest.</h1>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="badge" id="journal-protection-badge">Standard Local Mode</span>
+            <button type="button" class="pill-btn" id="lock-journal-now-btn" style="display:none;">Lock Journal</button>
+          </div>
+        </div>
+        <p style="font-size: 0.9rem;" id="journal-storage-subtitle">
+          Your entries are saved in this browser on this device when you select Save Reflection. No scores, no streaks, no judgment.
+        </p>
+
+        <!-- Daily Reflection Prompt Card -->
+        <div class="card soft">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;">
+            <span class="badge">Today's Gentle Prompt</span>
+            <button class="pill-btn" id="new-prompt-btn" type="button" style="padding:4px 10px; font-size:0.7rem;">Another prompt</button>
+          </div>
+          <p class="serif" id="daily-prompt-text" style="font-size:1.2rem; color:#1D331B; margin-bottom:10px;">
+            What has been weighing on your mind today?
+          </p>
+          <button class="btn-secondary" id="use-prompt-btn" type="button" style="padding:7px 14px; font-size:0.78rem;">Write with this prompt</button>
+        </div>
+
+        <!-- Journal Entry Composer -->
+        <div class="card">
+          <p style="font-size:.78rem; margin:0 0 10px;">Choose a writing style below. The writing space will change to match your selection.</p>
+          <div class="mode-pills" id="journal-modes">
+            <button type="button" class="mode-pill active" data-mode="Daily Journal">Daily Journal</button>
+            <button type="button" class="mode-pill" data-mode="Gratitude Journal">3 Gratitudes</button>
+            <button type="button" class="mode-pill" data-mode="Thought Reflection">Thought Reflection</button>
+            <button type="button" class="mode-pill" data-mode="Private Note">Private Note</button>
+          </div>
+
+          <label class="field-label">What emotions are present right now? (Optional)</label>
+          <div class="emotion-tags" id="emotion-tags">
+            <button type="button" class="tag-btn" data-emotion="Grateful">Grateful</button>
+            <button type="button" class="tag-btn" data-emotion="Peaceful">Peaceful</button>
+            <button type="button" class="tag-btn" data-emotion="Tired">Tired</button>
+            <button type="button" class="tag-btn" data-emotion="Anxious">Anxious</button>
+            <button type="button" class="tag-btn" data-emotion="Overwhelmed">Overwhelmed</button>
+            <button type="button" class="tag-btn" data-emotion="Sad">Sad</button>
+            <button type="button" class="tag-btn" data-emotion="Hopeful">Hopeful</button>
+            <button type="button" class="tag-btn" data-emotion="Uncertain">Uncertain</button>
+          </div>
+
+          <!-- Standard Free Write / Prompt / Private Note -->
+          <div id="composer-standard">
+            <label class="field-label" id="standard-label" for="journal-text">Free writing — let your thoughts land gently</label>
+            <textarea id="journal-text" rows="5" placeholder="Take your time. Write whatever feels true right now..."></textarea>
+          </div>
+
+          <!-- Gratitude 3 Things -->
+          <div id="composer-gratitude" style="display:none;">
+            <label class="field-label">Three small or quiet things you're grateful for today:</label>
+            <input type="text" id="gratitude-1" placeholder="1. Something simple that helped today..." />
+            <input type="text" id="gratitude-2" placeholder="2. Someone or something you appreciate..." />
+            <input type="text" id="gratitude-3" placeholder="3. A quiet moment of grace or rest..." />
+          </div>
+
+          <!-- Thought Reflection (Event -> Thought -> Feeling) -->
+          <div id="composer-thought" style="display:none;">
+            <label class="field-label" for="thought-event">1. What happened?</label>
+            <textarea id="thought-event" rows="2" placeholder="Describe the moment gently, without judging yourself..."></textarea>
+            <label class="field-label" for="thought-mind">2. What did I think?</label>
+            <textarea id="thought-mind" rows="2" placeholder="What story or thought ran through your mind?"></textarea>
+            <label class="field-label" for="thought-feel">3. What did I feel?</label>
+            <textarea id="thought-feel" rows="2" placeholder="What emotions came up in your body or heart?"></textarea>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:6px;">
+            <small style="color:var(--muted); font-size:0.74rem;">Saved to this device when you select Save Reflection.</small>
+            <button type="button" class="btn-primary" id="save-journal-btn">Save Reflection</button>
+          </div>
+        </div>
+
+        <!-- Saved Reflections List -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0;">Your Saved Pages</h3>
+            <span class="badge" id="journal-count">0 entries</span>
+          </div>
+          <div id="journal-list">
+            <p style="font-size:0.86rem; margin:0;">Your journal is quiet right now. Whenever you're ready, your first note will appear here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALMNESS: CURRENT WEATHER & HISTORY -->
+    <section class="view" id="view-emotions">
+      <span class="eyebrow">Calmness</span>
+      <h1 style="font-size:2rem;margin-bottom:6px;">Your emotional weather</h1>
+      <p style="font-size:.9rem;">A gentle space to notice your feelings over time, without judging or labeling them.</p>
+      <div class="card soft">
+        <span class="badge">Today's check-in</span>
+        <h2 id="current-weather-title" style="font-size:1.5rem;margin:12px 0 4px;">No check-in recorded yet</h2>
+        <p id="current-weather-note" style="margin:0;font-size:.88rem;">Your recorded weather and optional note will appear here.</p>
+      </div>
+      <button type="button" class="btn-primary" id="new-weather-checkin" style="margin-bottom:16px;">Check in with yourself →</button>
+      <div class="card soft" id="weather-insight-box"><span class="badge">A gentle observation</span><p id="weather-insight-text" style="margin:8px 0 0;color:#1D331B;font-size:.9rem;">Log your emotional weather over a few days to gently observe your patterns here.</p></div>
+      <div class="card">
+        <h3 style="margin:0;">My Emotional Weather History</h3>
+        <div class="history-grid" id="weather-history-grid"></div>
+        <div id="weather-log-list" class="weather-log-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION C: CALM MOMENTS -->
+    <section class="view" id="view-pause">
+      <span class="eyebrow">Calm Moments</span>
+      <h1 style="font-size: 2rem; margin-bottom: 6px;">Small pauses for everyday moments.</h1>
+      <p style="font-size: 0.9rem;">Choose what matches what you need right now.</p>
+
+      <div class="mode-pills" id="calm-filters">
+        <button type="button" class="mode-pill active" data-need="all">All Practices</button>
+        <button type="button" class="mode-pill" data-need="overwhelmed">When You're Overwhelmed</button>
+        <button type="button" class="mode-pill" data-need="thinking">When You Can't Stop Thinking</button>
+        <button type="button" class="mode-pill" data-need="lonely">When You Feel Lonely</button>
+        <button type="button" class="mode-pill" data-need="slow">When You Need to Slow Down</button>
+      </div>
+
+      <div class="card" data-category="overwhelmed slow">
+        <span class="badge">Guided Breathing • 1 Minute</span>
+        <h3 style="margin:8px 0 4px;">Gentle 4-4-6 Breathing</h3>
+        <p style="font-size:0.86rem;">Inhale gently for 4 seconds, hold softly for 4, and exhale slowly for 6 seconds.</p>
+        <div class="breath-stage">
+          <div class="breath-circle" id="breath-circle">Ready</div>
+          <p id="breath-instruction" style="font-size:0.86rem; color:#1D331B; margin-bottom:12px;">
+            Find a comfortable posture and press start whenever you're ready.
+          </p>
+          <button type="button" class="btn-primary" id="breath-toggle-btn">Start Breathing</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="overwhelmed thinking">
+        <span class="badge">Grounding Exercise</span>
+        <h3 style="margin:8px 0 6px;">5-4-3-2-1 Sensory Anchor</h3>
+        <p style="font-size:0.86rem;">When thoughts feel loud, gently bring your attention back to the room around you:</p>
+        <ul style="padding-left:18px; color:#1D331B; font-size:0.88rem; margin-bottom:0;">
+          <li><strong>5</strong> things you can see around you right now</li>
+          <li><strong>4</strong> things you can physically touch or feel</li>
+          <li><strong>3</strong> subtle sounds you can hear</li>
+          <li><strong>2</strong> things you can smell</li>
+          <li><strong>1</strong> slow, gentle breath you can take</li>
+        </ul>
+      </div>
+
+      <div class="card" data-category="lonely overwhelmed">
+        <span class="badge">Self-Compassion Practice</span>
+        <h3 style="margin:8px 0 6px;">Hand on Heart Pause</h3>
+        <p style="font-size:0.86rem;">Place one hand gently over your chest or arm. Notice the warmth and say silently:</p>
+        <p class="serif" style="font-size:1.08rem; color:#1D331B; background:var(--cream); padding:12px 14px; border-radius:12px; margin-bottom:0;">
+          “This is a difficult moment, and it makes sense that I feel this way. May I be patient and kind with myself right now.”
+        </p>
+      </div>
+
+      <div class="card" data-category="slow thinking">
+        <span class="badge">Mindful Pause</span>
+        <h3 style="margin:8px 0 6px;">Unclench &amp; Drop Your Shoulders</h3>
+        <p style="font-size:0.86rem; margin-bottom:0;">
+          Notice if your jaw is tight, your brow is furrowed, or your shoulders are raised. Let your shoulders drop an inch, unclench your tongue from the roof of your mouth, and take one unhurried breath.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION D: QUIET STORIES -->
+    <section class="view" id="view-stories">
+      <span class="eyebrow">Quiet Stories</span>
+      <h1 style="font-size: 2rem; margin-bottom: 6px;">Stories that create room to reflect.</h1>
+      <p style="font-size: 0.9rem;">Choose a story that speaks to this moment. Open it when you're ready; take the reflection at your own pace.</p>
+      <div class="card soft stories-welcome">
+        <span class="badge">A small invitation</span>
+        <p class="serif" style="font-size:1.15rem; color:#1D331B; margin:10px 0 6px;">You don't have to find all the answers. Sometimes, a story simply helps you notice what you're carrying.</p>
+        <small>Pick a title below to begin.</small>
+      </div>
+      <div id="stories-container" class="stories-library"></div>
+    </section>
+
+    <!-- SECTION E: SACRED SPACES (OPTIONAL) -->
+    <section class="view" id="view-sacred">
+      <span class="eyebrow">Sacred Spaces • Optional</span>
+      <h1 style="font-size: 2rem; margin-bottom: 6px;">Quiet encouragement for the soul.</h1>
+      <p style="font-size: 0.9rem;">Scripture-based reflections and guided prayers for those who welcome a faith-centered space.</p>
+
+      <div class="card sand">
+        <span class="badge">Daily Scripture</span>
+        <p class="serif" style="font-size:1.25rem; color:#1D331B; margin:10px 0 6px;">
+          “Come to me, all you who are weary and burdened, and I will give you rest.”
+        </p>
+        <small style="color:#1D331B; font-weight:650;">Matthew 11:28</small>
+      </div>
+
+      <div class="card">
+        <h3>Biblical Reflection: Rest Without Pretending</h3>
+        <p style="font-size:0.9rem;">
+          Notice that the invitation is not “fix yourself first, then come.” It is an invitation for the weary and burdened as they are. Faith does not ask us to hide our exhaustion—it gives us a safe place to bring it honestly.
+        </p>
+        <h3 style="margin-top:16px;">A Short Guided Prayer</h3>
+        <p class="serif" style="font-size:1.05rem; color:#1D331B; background:var(--cream); padding:14px; border-radius:14px;">
+          “Lord, You see what I am carrying today—even the parts I cannot put into words. Quiet my hurried heart, remind me that I do not have to carry everything alone, and grant me peace for this next small step. Amen.”
+        </p>
+        <button type="button" class="btn-secondary" id="sacred-journal-btn">Reflect on this in My Journal</button>
+      </div>
+    </section>
+
+    <!-- Persistent Gentle Reminder -->
+    <footer class="gentle-footer">
+      <p class="serif">You don't have to figure everything out today.</p>
+      <small>
+        CALMIGO is a self-reflection and emotional wellness companion by TheCalmCollectivePH. It does not diagnose, treat, or replace professional mental health care.
+      </small>
+    </footer>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="App Navigation"><div class="nav-tabs">
+    <button type="button" class="tab-btn" data-target="view-emotions"><span aria-hidden="true">☀️</span><span>Calmness</span></button>
+    <button type="button" class="tab-btn" data-target="view-journal"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M5 4.5h14v15H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Journal</span></button>
+    <button type="button" class="tab-btn" data-target="view-pause"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg><span>Pause</span></button>
+    <button type="button" class="tab-btn" data-target="view-stories"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 5.5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0z"/><path d="M20 5.5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0z"/></svg><span>Stories</span></button>
+    <button type="button" class="tab-btn hidden" id="tab-sacred" data-target="view-sacred"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"/></svg><span>Sacred Spaces</span></button>
+  </div></nav>
+
+  <!-- Urgent Support / Crisis Guardrail Modal -->
+  <div class="modal-backdrop" id="support-modal" role="dialog" aria-modal="true" aria-labelledby="support-title">
+    <div class="modal-card">
+      <span class="badge" style="background:var(--alert-bg); color:var(--alert-ink);">Immediate Care &amp; Human Support</span>
+      <h2 id="support-title" style="margin:10px 0 8px;">You do not have to carry heavy moments alone.</h2>
+      <p style="font-size:0.9rem; color:#1D331B;">
+        CALMIGO is a self-reflection tool and cannot respond to emergencies. If you are feeling overwhelmed, unsafe, or thinking about harming yourself, please reach out to a trusted person or a free crisis support line right now:
+      </p>
+      <div class="card" style="background:var(--cream); box-shadow:none; padding:16px;">
+        <p style="margin-bottom:8px; color:#1D331B;"><strong>National Center for Mental Health (NCMH) Crisis Hotline (PH):</strong><br/>1553 (Luzon-wide toll-free) • 0917-899-8727 • 0966-351-4518</p>
+        <p style="margin-bottom:0; color:#1D331B;"><strong>Hopeline PH (24/7):</strong><br/>2919 (Globe/TM toll-free) • 0917-558-4673 • (02) 8804-4673</p>
+      </div>
+      <p style="font-size:0.82rem;">If you are in immediate physical danger, please call your local emergency number or go to the nearest hospital emergency department.</p>
+      <button type="button" class="btn-primary" id="close-support-btn" style="width:100%;">Close</button>
+    </div>
+  </div>
+
+  <!-- Settings, Privacy Lock, Encryption, Backup & Restore Modal -->
+  <div class="modal-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <span class="badge">Preferences, Security &amp; Backup</span>
+      <h2 id="settings-title" style="margin:10px 0 8px;">Your Space, Your Boundaries</h2>
+      <p style="font-size:0.84rem;">
+        Your reflections and emotional weather check-ins stay on this device. Choose the level of privacy and convenience that feels right for you.
+      </p>
+
+      <!-- Sacred Spaces Toggle -->
+      <div class="settings-group">
+        <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer;">
+          <span>
+            <strong style="display:block; font-size:0.9rem; color:#1D331B;">Enable Sacred Spaces</strong>
+            <small style="color:var(--muted); font-size:0.78rem;">Include optional Scripture reflections &amp; guided prayers in navigation.</small>
+          </span>
+          <input type="checkbox" id="toggle-sacred" style="width:20px; height:20px; accent-color:#1D331B;" />
+        </label>
+      </div>
+
+      <!-- Journal PIN Lock, Encryption & Recovery Key -->
+      <div class="settings-group">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h3>Journal PIN Lock &amp; Encryption</h3>
+          <span class="badge" id="pin-status-badge">Off • Unencrypted</span>
+        </div>
+        <p style="font-size:0.78rem; margin:6px 0 8px; color:#1D331B;">
+          <strong>How PIN &amp; encryption work together:</strong> When enabled, your PIN and Recovery Key protect a 256-bit AES-GCM key in this browser. Your Journal and Emotional Weather records are encrypted before they are saved. Calmigo does not receive your PIN, Recovery Key, or reflections.
+        </p>
+        <div class="card notice" style="padding:10px 12px;margin:8px 0 12px;">
+          <p style="font-size:.75rem;margin:0;"><strong>Important:</strong> A 4-digit PIN has only 10,000 possible combinations. The app adds a short waiting period after incorrect attempts, but this does not prevent someone with a copied encrypted storage file from testing PIN guesses offline. Use a PIN that is not easy to guess and keep your Recovery Key in a separate safe place.</p>
+        </div>
+
+        <!-- Clear Pros & Cons Choice Note -->
+        <div class="pros-cons-grid">
+          <div class="pros-cons-box">
+            <strong>Without PIN + Recovery Key</strong>
+            <ul>
+              <li><strong>Pros:</strong> Simpler everyday access; no PIN to remember or key to store; easier to recover after reinstalling if you keep a backup.</li>
+              <li><strong>Cons:</strong> Lower protection if someone accesses your device, browser storage, or backup file directly.</li>
+            </ul>
+          </div>
+          <div class="pros-cons-box">
+            <strong>With PIN + Recovery Key</strong>
+            <ul>
+              <li><strong>Pros:</strong> AES-GCM encryption for Journal and Emotional Weather records, auto-lock options, and PIN recovery using your Recovery Key.</li>
+              <li><strong>Cons:</strong> You must save your Recovery Key safely. If both PIN and Recovery Key are lost, encrypted entries cannot be opened.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Setup PIN + Recovery Key Form -->
+        <div id="pin-setup-box">
+          <label class="field-label" style="font-size:0.76rem; margin-top:8px;">Set up a 4-digit PIN &amp; generate your Recovery Key:</label>
+          <div class="pin-setup-row">
+            <input type="password" id="new-pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="New 4-digit PIN" aria-label="New 4-digit PIN" />
+            <input type="password" id="confirm-pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Confirm PIN" aria-label="Confirm PIN" />
+          </div>
+          <label style="display:flex; align-items:flex-start; gap:8px; font-size:0.75rem; color:var(--muted); margin:10px 0; cursor:pointer;">
+            <input type="checkbox" id="ack-pros-cons-checkbox" style="margin-top:3px; accent-color:#1D331B;" />
+            <span>I have read the pros and cons above and understand that if I forget my PIN and lose my Recovery Key, my encrypted journal data cannot be recovered.</span>
+          </label>
+          <button type="button" class="btn-secondary" id="save-pin-btn" style="width:100%; padding:9px 16px; font-size:0.8rem;">Enable Encrypted PIN Lock &amp; Generate Recovery Key</button>
+        </div>
+
+        <!-- One-Time Recovery Key Display -->
+        <div id="recovery-key-display-box" class="recovery-key-box" style="display:none;">
+          <span class="badge">Save This Recovery Key Safely</span>
+          <p style="font-size:0.78rem; color:#1D331B; margin:8px 0 4px;">
+            Keep this key in a safe place (such as a password manager, private note, or written down). You will need it if you ever forget your PIN.
+          </p>
+          <div class="recovery-key-code" id="generated-recovery-key-text"></div>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:10px;">
+            <button type="button" class="pill-btn" id="copy-recovery-key-btn">Copy Key</button>
+            <button type="button" class="pill-btn" id="download-recovery-key-btn">Download Key (.txt)</button>
+          </div>
+          <label style="display:flex; align-items:flex-start; gap:8px; font-size:0.75rem; color:#1D331B; text-align:left; margin-bottom:10px; cursor:pointer;">
+            <input type="checkbox" id="confirm-saved-key-checkbox" style="margin-top:3px; accent-color:#1D331B;" />
+            <span>I have saved my Recovery Key in a safe place.</span>
+          </label>
+          <button type="button" class="btn-primary" id="finish-recovery-setup-btn" style="width:100%; padding:9px 16px; font-size:0.8rem;">Finish Encryption Setup</button>
+        </div>
+
+        <!-- Active PIN Controls & Auto-Lock Timer -->
+        <div id="pin-manage-box" style="display:none; margin-top:10px;">
+          <label class="field-label" for="auto-lock-select" style="font-size:0.76rem;">Automatic Lock Timer</label>
+          <select id="auto-lock-select" style="margin-bottom:10px; font-size:0.84rem; padding:9px 12px;">
+            <option value="1">After 1 minute of inactivity</option>
+            <option value="3">After 3 minutes of inactivity</option>
+            <option value="5" selected>After 5 minutes of inactivity</option>
+            <option value="15">After 15 minutes of inactivity</option>
+            <option value="30">After 30 minutes of inactivity</option>
+            <option value="0">Never auto-lock (manual lock only)</option>
+          </select>
+          <label style="display:flex;align-items:flex-start;gap:9px;font-size:.76rem;color:var(--muted);margin:8px 0 12px;cursor:pointer;">
+            <input type="checkbox" id="lock-on-background" style="margin-top:3px;accent-color:#1D331B;" />
+            <span><strong style="color:#1D331B;">Lock immediately when Calmigo goes to the background</strong><br>Lock when you switch tabs, minimize the app, or leave it. You will need your PIN when you return.</span>
+          </label>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <button type="button" class="btn-secondary" id="settings-lock-now-btn" style="flex:1; padding:8px 12px; font-size:0.78rem;">Lock Journal Now</button>
+            <button type="button" class="btn-secondary" id="view-recovery-key-btn" style="flex:1; padding:8px 12px; font-size:0.78rem;">Generate New Recovery Key</button>
+          </div>
+          <button type="button" class="btn-secondary" id="remove-pin-btn" style="width:100%; padding:8px 12px; font-size:0.78rem; color:var(--alert-ink); border-color:var(--alert-border);">Turn Off PIN Lock &amp; Unencrypt Journal</button>
+        </div>
+      </div>
+
+      <!-- Backup & Restore Data -->
+      <div class="settings-group">
+        <h3>Backup &amp; Restore Data</h3>
+        <p style="font-size:0.78rem; margin:4px 0 8px;">
+          Download a copy of your Journal and Emotional Weather records. Both backup types are saved to your device's Downloads folder. Standard backups are readable; encrypted backups require a separate password you create.
+        </p>
+        <p style="font-size:0.74rem; color:var(--alert-ink); margin:0 0 10px;">
+          <strong>Privacy notice:</strong> Standard JSON backups can be read by anyone who obtains the file. Encrypted backups are password-protected. Keep either file in a private location. Restoring can merge with or replace your current entries.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button type="button" class="btn-secondary" id="export-data-btn">Standard Backup — Readable JSON</button>
+          <button type="button" class="btn-secondary" id="export-encrypted-backup-btn">Encrypted Backup — Password Protected</button>
+          <button type="button" class="btn-secondary" id="import-data-btn">Preview &amp; Restore Backup (.json)</button>
+        </div>
+      </div>
+
+      <!-- Premium: Google Drive Backup -->
+      <div class="settings-group" id="google-drive-backup-group">
+        <h3>Google Drive Backup <span class="badge" style="margin-left:6px;">Premium</span></h3>
+        <p style="font-size:0.78rem; margin:4px 0 8px;">Create an encrypted backup in a private folder in your Google Drive, then restore it on another device. Your backup is encrypted before upload.</p>
+        <p id="drive-status-text" style="font-size:0.74rem;color:var(--muted);margin:0 0 4px;">Not connected to Google Drive.</p>
+        <p id="drive-last-backup-text" style="font-size:0.74rem;color:var(--muted);margin:0 0 10px;">Last Backup: Not yet created</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button type="button" class="btn-secondary" id="drive-connect-btn">Connect Google Account</button>
+          <button type="button" class="btn-secondary" id="drive-backup-btn" disabled>Backup Now</button>
+          <button type="button" class="btn-secondary" id="drive-restore-btn" disabled>Restore from Google Drive</button>
+          <button type="button" class="btn-secondary" id="drive-disconnect-btn" disabled>Disconnect Google Account</button>
+        </div>
+        <p style="font-size:0.7rem;color:var(--muted);margin:10px 0 0;">Setup required: add your Google OAuth Web Client ID to the GOOGLE_CLIENT_ID constant in this file and authorize the deployed GitHub Pages origin in Google Cloud Console. Drive backups are encrypted with a separate backup password.</p>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+        <button type="button" class="btn-primary" id="close-settings-btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup Preview & Safe Restore Modal -->
+  <div class="modal-backdrop" id="restore-preview-modal" role="dialog" aria-modal="true" aria-labelledby="restore-preview-title">
+    <div class="modal-card">
+      <span class="badge">Backup Preview &amp; Verification</span>
+      <h2 id="restore-preview-title" style="margin:10px 0 8px;">Review Backup Before Restoring</h2>
+      <p style="font-size:0.84rem;">
+        We checked your backup file. Please review what will be restored and choose how you would like to apply it.
+      </p>
+
+      <div class="preview-summary-box" id="restore-preview-details"></div>
+
+      <div class="card notice" style="padding:12px 14px; margin-bottom:14px;">
+        <p style="font-size:0.76rem; margin:0;">
+          <strong>Privacy &amp; Safety Reminder:</strong> Nothing is changed until you confirm below. If anything goes wrong during restoration, your current data on this device will remain untouched.
+        </p>
+      </div>
+
+      <label class="field-label" for="restore-strategy-select" style="font-size:0.78rem;">How should this backup be applied?</label>
+      <select id="restore-strategy-select" style="margin-bottom:14px; font-size:0.84rem; padding:9px 12px;">
+        <option value="merge">Merge — Keep current entries and add new ones from backup</option>
+        <option value="replace">Replace — Replace current entries with this backup</option>
+      </select>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-secondary" id="cancel-restore-btn" style="flex:1;">Cancel</button>
+        <button type="button" class="btn-primary" id="confirm-restore-btn" style="flex:1;">Confirm Restore</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Restore Backup -->
+  <input type="file" id="restore-file-input" accept=".json,application/json" style="display:none;" />
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+    // Register Service Worker for Offline PWA Support
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+    }
+
+    // Online/Offline Status Indicator
+    const statusEl = document.getElementById('offline-status');
+    function updateOnlineStatus() {
+      statusEl.textContent = navigator.onLine
+        ? 'Saved in this browser'
+        : 'Offline • Browser storage';
+    }
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+    updateOnlineStatus();
+
+    // Storage Keys
+    const KEYS = {
+      journals: 'calmigo_journals_v1',
+      encryptedJournals: 'calmigo_journals_enc_v1',
+      securityConfig: 'calmigo_security_cfg_v1',
+      legacyPinHash: 'calmigo_journal_pin_hash_v1',
+      weather: 'calmigo_weather_v1',
+      encryptedWeather: 'calmigo_weather_enc_v1',
+      sacred: 'calmigo_sacred_enabled_v1'
+    };
+
+    const ALL_EMOTIONS = ['Grateful', 'Peaceful', 'Tired', 'Anxious', 'Overwhelmed', 'Sad', 'Hopeful', 'Uncertain'];
+    const PBKDF2_ITERATIONS = 150000;
+
+    const loadJSON = (key, fallback) => {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    };
+    const saveJSON = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+
+    // Base64 helpers for Web Crypto binary buffers
+    function bytesToBase64(bytes) {
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary);
+    }
+
+    function base64ToBytes(b64) {
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    // Generate human-readable Recovery Key (e.g., CALM-8K4P-29MX-7QTR)
+    function generateRecoveryKey() {
+      const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const randBytes = new Uint8Array(12);
+      crypto.getRandomValues(randBytes);
+      const groups = [];
+      for (let g = 0; g < 3; g++) {
+        let part = '';
+        for (let i = 0; i < 4; i++) {
+          part += alphabet[randBytes[g * 4 + i] % alphabet.length];
+        }
+        groups.push(part);
+      }
+      return `CALM-${groups.join('-')}`;
+    }
+
+    function normalizeRecoveryKey(rawKey) {
+      return String(rawKey || '').trim().toUpperCase().replace(/\s+/g, '');
+    }
+
+    // Derive AES-GCM 256-bit key from secret (PIN or Recovery Key) + salt
+    async function deriveWrappingKey(secret, saltBytes) {
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey(
+        'raw',
+        enc.encode(secret),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      return crypto.subtle.deriveKey(
+        {
+          name: 'PBKDF2',
+          salt: saltBytes,
+          iterations: PBKDF2_ITERATIONS,
+          hash: 'SHA-256'
+        },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function encryptWithWrappingKey(secret, plainTextOrBytes) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const wrappingKey = await deriveWrappingKey(secret, salt);
+      const dataBytes = typeof plainTextOrBytes === 'string'
+        ? new TextEncoder().encode(plainTextOrBytes)
+        : plainTextOrBytes;
+      const cipherBuffer = await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv },
+        wrappingKey,
+        dataBytes
+      );
+      return {
+        salt: bytesToBase64(salt),
+        iv: bytesToBase64(iv),
+        data: bytesToBase64(new Uint8Array(cipherBuffer))
+      };
+    }
+
+    async function decryptWithWrappingKey(secret, bundle, asBytes = false) {
+      const salt = base64ToBytes(bundle.salt);
+      const iv = base64ToBytes(bundle.iv);
+      const cipherBytes = base64ToBytes(bundle.data);
+      const wrappingKey = await deriveWrappingKey(secret, salt);
+      const plainBuffer = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv },
+        wrappingKey,
+        cipherBytes
+      );
+      const plainBytes = new Uint8Array(plainBuffer);
+      return asBytes ? plainBytes : new TextDecoder().decode(plainBytes);
+    }
+
+    async function generateRawDekBytes() {
+      return crypto.getRandomValues(new Uint8Array(32));
+    }
+
+    async function importDekKey(dekBytes) {
+      return crypto.subtle.importKey(
+        'raw',
+        dekBytes,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function encryptJournalsWithDek(journalsArray, dekBytes) {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const dekKey = await importDekKey(dekBytes);
+      const encoded = new TextEncoder().encode(JSON.stringify(journalsArray));
+      const cipherBuffer = await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv },
+        dekKey,
+        encoded
+      );
+      return {
+        v: 2,
+        alg: 'AES-GCM',
+        iv: bytesToBase64(iv),
+        ciphertext: bytesToBase64(new Uint8Array(cipherBuffer))
+      };
+    }
+
+    async function decryptJournalsWithDek(encPayload, dekBytes) {
+      const iv = base64ToBytes(encPayload.iv);
+      const cipherBytes = base64ToBytes(encPayload.ciphertext);
+      const dekKey = await importDekKey(dekBytes);
+      const plainBuffer = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv },
+        dekKey,
+        cipherBytes
+      );
+      const parsed = JSON.parse(new TextDecoder().decode(new Uint8Array(plainBuffer)));
+      return Array.isArray(parsed) ? parsed : [];
+    }
+
+    // Security & Session State (sensitive keys stay in memory only while unlocked)
+    let sessionDekBytes = null; // Uint8Array when encrypted mode is unlocked
+    let sessionJournalsCache = []; // In-memory decrypted journal entries when encrypted
+    let sessionRecoveryKeyPlain = null; // Temporarily held only when displaying newly generated key
+    let editingEntryId = null;
+    let idleTimerId = null;
+
+    function getSecurityConfig() {
+      return loadJSON(KEYS.securityConfig, null);
+    }
+
+    function isEncryptionActive() {
+      const cfg = getSecurityConfig();
+      return Boolean(cfg && cfg.enabled && cfg.wrappedByPin && cfg.wrappedByRecovery);
+    }
+
+    function getAutoLockMinutes() {
+      const cfg = getSecurityConfig();
+      if (!cfg || typeof cfg.autoLockMinutes !== 'number') return 5;
+      return cfg.autoLockMinutes;
+    }
+
+    function shouldLockOnBackground() {
+      const cfg = getSecurityConfig();
+      return Boolean(cfg && cfg.lockOnBackground);
+    }
+
+    function getActiveJournals() {
+      if (isEncryptionActive()) {
+        return sessionDekBytes ? sessionJournalsCache : [];
+      }
+      return loadJSON(KEYS.journals, []);
+    }
+
+    async function persistJournals(nextJournals) {
+      const normalized = Array.isArray(nextJournals) ? nextJournals : [];
+      if (isEncryptionActive()) {
+        if (!sessionDekBytes) {
+          throw new Error('Journal encryption key is not in memory.');
+        }
+        const encryptedBundle = await encryptJournalsWithDek(normalized, sessionDekBytes);
+        localStorage.setItem(KEYS.encryptedJournals, JSON.stringify(encryptedBundle));
+        localStorage.removeItem(KEYS.journals);
+        sessionJournalsCache = normalized;
+      } else {
+        saveJSON(KEYS.journals, normalized);
+        localStorage.removeItem(KEYS.encryptedJournals);
+      }
+    }
+
+    function getActiveWeather() {
+      if (isEncryptionActive()) {
+        if (!sessionDekBytes) return [];
+        const encrypted = loadJSON(KEYS.encryptedWeather, null);
+        if (encrypted) return sessionWeatherCache;
+        // Legacy encrypted installations may not yet have an encrypted weather bundle.
+        return loadJSON(KEYS.weather, []);
+      }
+      return loadJSON(KEYS.weather, []);
+    }
+
+    let sessionWeatherCache = [];
+
+    async function persistWeather(nextWeather) {
+      const normalized = Array.isArray(nextWeather) ? nextWeather : [];
+      if (isEncryptionActive()) {
+        if (!sessionDekBytes) throw new Error('Unlock Calmigo before saving Emotional Weather records.');
+        const encryptedBundle = await encryptJournalsWithDek(normalized, sessionDekBytes);
+        localStorage.setItem(KEYS.encryptedWeather, JSON.stringify(encryptedBundle));
+        localStorage.removeItem(KEYS.weather);
+        sessionWeatherCache = normalized;
+      } else {
+        saveJSON(KEYS.weather, normalized);
+        localStorage.removeItem(KEYS.encryptedWeather);
+      }
+    }
+
+    function isJournalCurrentlyUnlocked() {
+      if (!isEncryptionActive()) return true;
+      return Boolean(sessionDekBytes);
+    }
+
+    function clearSensitiveSessionMemory() {
+      if (sessionDekBytes) {
+        sessionDekBytes.fill(0);
+      }
+      sessionDekBytes = null;
+      sessionJournalsCache = [];
+      sessionWeatherCache = [];
+      sessionRecoveryKeyPlain = null;
+      editingEntryId = null;
+    }
+
+    function resetIdleTimer() {
+      clearTimeout(idleTimerId);
+      idleTimerId = null;
+      if (!isEncryptionActive() || !sessionDekBytes) return;
+      const mins = getAutoLockMinutes();
+      if (!mins || mins <= 0) return;
+      idleTimerId = setTimeout(() => {
+        lockJournalNow(`Journal locked automatically after ${mins} ${mins === 1 ? 'minute' : 'minutes'} of inactivity.`);
+      }, mins * 60 * 1000);
+    }
+
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(evtName => {
+      window.addEventListener(evtName, () => {
+        if (isEncryptionActive() && sessionDekBytes) {
+          resetIdleTimer();
+        }
+      }, { passive: true });
+    });
+
+    function handleBackgroundLock() {
+      if (isEncryptionActive() && sessionDekBytes && shouldLockOnBackground()) {
+        lockJournalNow('Journal locked because Calmigo went to the background.');
+      }
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) handleBackgroundLock(); });
+    window.addEventListener('pagehide', handleBackgroundLock);
+    window.addEventListener('blur', () => { if (document.hidden) handleBackgroundLock(); });
+
+    function syncJournalLockUI() {
+      const encrypted = isEncryptionActive();
+      const unlocked = isJournalCurrentlyUnlocked();
+
+      const lockGate = document.getElementById('journal-lock-gate');
+      const unlockedArea = document.getElementById('journal-unlocked-area');
+      const lockNowBtn = document.getElementById('lock-journal-now-btn');
+      const protectionBadge = document.getElementById('journal-protection-badge');
+      const subtitleEl = document.getElementById('journal-storage-subtitle');
+
+      const pinStatusBadge = document.getElementById('pin-status-badge');
+      const pinSetupBox = document.getElementById('pin-setup-box');
+      const pinManageBox = document.getElementById('pin-manage-box');
+      const recoveryDisplayBox = document.getElementById('recovery-key-display-box');
+      const autoLockSelect = document.getElementById('auto-lock-select');
+
+      if (encrypted && !unlocked) {
+        lockGate.style.display = 'block';
+        unlockedArea.style.display = 'none';
+      } else {
+        lockGate.style.display = 'none';
+        unlockedArea.style.display = 'block';
+      }
+
+      lockNowBtn.style.display = encrypted ? 'inline-flex' : 'none';
+
+      if (encrypted) {
+        protectionBadge.textContent = 'Encrypted • PIN + Recovery Key';
+        protectionBadge.classList.remove('warn');
+        subtitleEl.textContent = 'Your reflections are encrypted on this device with AES-GCM and can be unlocked with your 4-digit PIN or your Recovery Key.';
+        pinStatusBadge.textContent = 'Protected (AES-GCM)';
+        pinStatusBadge.classList.remove('warn');
+        pinSetupBox.style.display = 'none';
+        pinManageBox.style.display = sessionRecoveryKeyPlain ? 'none' : 'block';
+        recoveryDisplayBox.style.display = sessionRecoveryKeyPlain ? 'block' : 'none';
+        if (autoLockSelect) autoLockSelect.value = String(getAutoLockMinutes());
+        const backgroundToggle = document.getElementById('lock-on-background');
+        if (backgroundToggle) backgroundToggle.checked = shouldLockOnBackground();
+      } else {
+        protectionBadge.textContent = 'Standard Local Mode';
+        protectionBadge.classList.add('warn');
+        subtitleEl.textContent = 'Your entries are saved in this browser on this device when you select Save Reflection. No scores, no streaks, no judgment.';
+        pinStatusBadge.textContent = 'Off • Unencrypted';
+        pinStatusBadge.classList.add('warn');
+        pinSetupBox.style.display = 'block';
+        pinManageBox.style.display = 'none';
+        recoveryDisplayBox.style.display = 'none';
+      }
+
+      if (unlocked) {
+        renderJournals();
+        renderWeather();
+      } else if (encrypted) {
+        renderWeather();
+      }
+    }
+
+    function lockJournalNow(message = 'My Quiet Journal is now locked.') {
+      if (!isEncryptionActive()) return;
+      clearSensitiveSessionMemory();
+      clearTimeout(idleTimerId);
+      idleTimerId = null;
+      document.getElementById('forgot-pin-panel').style.display = 'none';
+      document.getElementById('unlock-pin-error').textContent = '';
+      syncJournalLockUI();
+      showToast(message);
+    }
+
+    // Failed PIN delay persists across page reloads on this browser.
+    const PIN_THROTTLE_KEY = 'calmigo_pin_throttle_v1';
+    let failedPinAttempts = 0;
+    let pinBlockedUntil = 0;
+    let pinCountdownTimer = null;
+    function readPinThrottle() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(PIN_THROTTLE_KEY) || '{}');
+        failedPinAttempts = Number.isFinite(saved.attempts) ? Math.max(0, saved.attempts) : 0;
+        pinBlockedUntil = Number.isFinite(saved.blockedUntil) ? saved.blockedUntil : 0;
+      } catch { failedPinAttempts = 0; pinBlockedUntil = 0; }
+    }
+    function savePinThrottle() {
+      localStorage.setItem(PIN_THROTTLE_KEY, JSON.stringify({ attempts: failedPinAttempts, blockedUntil: pinBlockedUntil }));
+    }
+    function updatePinCountdown() {
+      const errorEl = document.getElementById('unlock-pin-error');
+      const submitBtn = document.getElementById('unlock-pin-submit-btn');
+      const remaining = Math.max(0, Math.ceil((pinBlockedUntil - Date.now()) / 1000));
+      if (remaining > 0) {
+        submitBtn.disabled = true;
+        errorEl.textContent = `Incorrect PIN. Please wait ${remaining} second${remaining === 1 ? '' : 's'} before trying again.`;
+        return true;
+      }
+      submitBtn.disabled = false;
+      if (pinBlockedUntil) errorEl.textContent = 'You may now try again.';
+      pinBlockedUntil = 0;
+      savePinThrottle();
+      if (pinCountdownTimer) { clearInterval(pinCountdownTimer); pinCountdownTimer = null; }
+      return false;
+    }
+    function startPinCountdown() {
+      if (pinCountdownTimer) clearInterval(pinCountdownTimer);
+      updatePinCountdown();
+      if (pinBlockedUntil > Date.now()) pinCountdownTimer = setInterval(updatePinCountdown, 250);
+    }
+    readPinThrottle();
+    if (pinBlockedUntil > Date.now()) startPinCountdown();
+
+    // Unlock with 4-digit PIN
+    document.getElementById('unlock-pin-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('unlock-pin-input');
+      const errorEl = document.getElementById('unlock-pin-error');
+      const enteredPin = input.value.trim();
+      const cfg = getSecurityConfig();
+
+      if (pinBlockedUntil > Date.now()) {
+        startPinCountdown();
+        return;
+      }
+      if (!/^\d{4}$/.test(enteredPin)) {
+        errorEl.textContent = 'Please enter your 4-digit PIN.';
+        return;
+      }
+      if (!cfg || !cfg.wrappedByPin) {
+        errorEl.textContent = 'No PIN configuration found on this device.';
+        return;
+      }
+
+      try {
+        const dekBytes = await decryptWithWrappingKey(enteredPin, cfg.wrappedByPin, true);
+        const encBundle = loadJSON(KEYS.encryptedJournals, null);
+        const decryptedEntries = encBundle ? await decryptJournalsWithDek(encBundle, dekBytes) : [];
+        const weatherBundle = loadJSON(KEYS.encryptedWeather, null);
+        const decryptedWeather = weatherBundle
+          ? await decryptJournalsWithDek(weatherBundle, dekBytes)
+          : loadJSON(KEYS.weather, []);
+
+        sessionDekBytes = dekBytes;
+        sessionJournalsCache = decryptedEntries;
+        sessionWeatherCache = decryptedWeather;
+        // Migrate older installations: encrypt existing plaintext weather records on successful unlock.
+        if (!weatherBundle && decryptedWeather.length) {
+          const encryptedWeather = await encryptJournalsWithDek(decryptedWeather, dekBytes);
+          localStorage.setItem(KEYS.encryptedWeather, JSON.stringify(encryptedWeather));
+          localStorage.removeItem(KEYS.weather);
+        }
+        failedPinAttempts = 0;
+        pinBlockedUntil = 0;
+        savePinThrottle();
+        if (pinCountdownTimer) { clearInterval(pinCountdownTimer); pinCountdownTimer = null; }
+        document.getElementById('unlock-pin-submit-btn').disabled = false;
+        input.value = '';
+        errorEl.textContent = '';
+        resetIdleTimer();
+        syncJournalLockUI();
+        showToast('Journal unlocked.');
+      } catch {
+        failedPinAttempts++;
+        const delaySeconds = Math.min(30, Math.pow(2, Math.min(failedPinAttempts - 1, 5)));
+        pinBlockedUntil = Date.now() + delaySeconds * 1000;
+        savePinThrottle();
+        errorEl.textContent = `That PIN did not match. Please wait ${delaySeconds} seconds before trying again. You can also use your Recovery Key.`;
+        input.value = '';
+        startPinCountdown();
+      }
+    });
+
+    // Forgot PIN Panel & Recovery Key Flow
+    document.getElementById('open-forgot-pin-btn').addEventListener('click', () => {
+      const panel = document.getElementById('forgot-pin-panel');
+      const isVisible = panel.style.display === 'block';
+      panel.style.display = isVisible ? 'none' : 'block';
+      document.getElementById('recovery-error-text').textContent = '';
+    });
+
+    document.getElementById('submit-recovery-key-btn').addEventListener('click', async () => {
+      const keyInput = document.getElementById('recovery-key-input');
+      const newPinInput = document.getElementById('recovery-new-pin');
+      const confirmPinInput = document.getElementById('recovery-confirm-pin');
+      const errEl = document.getElementById('recovery-error-text');
+
+      const normalizedKey = normalizeRecoveryKey(keyInput.value);
+      const nextPin = newPinInput.value.trim();
+      const confirmPin = confirmPinInput.value.trim();
+      const cfg = getSecurityConfig();
+
+      if (!normalizedKey) {
+        errEl.textContent = 'Please enter your saved Recovery Key.';
+        return;
+      }
+      if (!/^\d{4}$/.test(nextPin)) {
+        errEl.textContent = 'Please choose a new 4-digit PIN.';
+        return;
+      }
+      if (nextPin !== confirmPin) {
+        errEl.textContent = 'Your new PIN and confirmation PIN do not match.';
+        return;
+      }
+      if (!cfg || !cfg.wrappedByRecovery) {
+        errEl.textContent = 'Recovery data is missing on this device.';
+        return;
+      }
+
+      try {
+        const dekBytes = await decryptWithWrappingKey(normalizedKey, cfg.wrappedByRecovery, true);
+        const encBundle = loadJSON(KEYS.encryptedJournals, null);
+        const decryptedEntries = encBundle ? await decryptJournalsWithDek(encBundle, dekBytes) : [];
+        const weatherBundle = loadJSON(KEYS.encryptedWeather, null);
+        const decryptedWeather = weatherBundle ? await decryptJournalsWithDek(weatherBundle, dekBytes) : loadJSON(KEYS.weather, []);
+
+        const rewrappedForNewPin = await encryptWithWrappingKey(nextPin, dekBytes);
+        const updatedConfig = {
+          ...cfg,
+          wrappedByPin: rewrappedForNewPin,
+          updatedAt: new Date().toISOString()
+        };
+
+        saveJSON(KEYS.securityConfig, updatedConfig);
+        sessionDekBytes = dekBytes;
+        sessionJournalsCache = decryptedEntries;
+        sessionWeatherCache = decryptedWeather;
+        if (!weatherBundle && decryptedWeather.length) {
+          localStorage.setItem(KEYS.encryptedWeather, JSON.stringify(await encryptJournalsWithDek(decryptedWeather, dekBytes)));
+          localStorage.removeItem(KEYS.weather);
+        }
+
+        failedPinAttempts = 0;
+        pinBlockedUntil = 0;
+        savePinThrottle();
+        if (pinCountdownTimer) { clearInterval(pinCountdownTimer); pinCountdownTimer = null; }
+        document.getElementById('unlock-pin-submit-btn').disabled = false;
+        keyInput.value = '';
+        newPinInput.value = '';
+        confirmPinInput.value = '';
+        errEl.textContent = '';
+        document.getElementById('forgot-pin-panel').style.display = 'none';
+
+        resetIdleTimer();
+        syncJournalLockUI();
+        showToast('Access recovered and your new 4-digit PIN is set.');
+      } catch {
+        errEl.textContent = 'We could not unlock your journal with that Recovery Key. Please check each character and try again.';
+      }
+    });
+
+
+    // Enable Encrypted PIN Lock + Generate One-Time Recovery Key
+    document.getElementById('save-pin-btn').addEventListener('click', async () => {
+      const p1 = document.getElementById('new-pin-input').value.trim();
+      const p2 = document.getElementById('confirm-pin-input').value.trim();
+      const ackChecked = document.getElementById('ack-pros-cons-checkbox').checked;
+
+      if (!/^\d{4}$/.test(p1)) {
+        showToast('Please enter a valid 4-digit number for your PIN.');
+        return;
+      }
+      if (p1 !== p2) {
+        showToast('Your PINs do not match. Please check and try again.');
+        return;
+      }
+      if (!ackChecked) {
+        showToast('Please review and confirm the pros and cons note first.');
+        return;
+      }
+
+      try {
+        const existingPlainEntries = loadJSON(KEYS.journals, []);
+        const existingWeather = loadJSON(KEYS.weather, []);
+        const previous = {
+          config: localStorage.getItem(KEYS.securityConfig),
+          journals: localStorage.getItem(KEYS.journals),
+          encryptedJournals: localStorage.getItem(KEYS.encryptedJournals),
+          weather: localStorage.getItem(KEYS.weather),
+          encryptedWeather: localStorage.getItem(KEYS.encryptedWeather)
+        };
+        const dekBytes = await generateRawDekBytes();
+        const recoveryKey = generateRecoveryKey();
+
+        const wrappedByPin = await encryptWithWrappingKey(p1, dekBytes);
+        const wrappedByRecovery = await encryptWithWrappingKey(recoveryKey, dekBytes);
+        const encryptedEntries = await encryptJournalsWithDek(existingPlainEntries, dekBytes);
+        const encryptedWeather = await encryptJournalsWithDek(existingWeather, dekBytes);
+
+        const nextConfig = {
+          enabled: true,
+          autoLockMinutes: 5,
+          lockOnBackground: false,
+          wrappedByPin,
+          wrappedByRecovery,
+          createdAt: new Date().toISOString()
+        };
+
+        try {
+          localStorage.setItem(KEYS.encryptedJournals, JSON.stringify(encryptedEntries));
+          localStorage.setItem(KEYS.encryptedWeather, JSON.stringify(encryptedWeather));
+          localStorage.removeItem(KEYS.journals);
+          localStorage.removeItem(KEYS.weather);
+          localStorage.removeItem(KEYS.legacyPinHash);
+          // Write config last: it marks the completed encryption setup.
+          saveJSON(KEYS.securityConfig, nextConfig);
+        } catch (writeError) {
+          const restore = (key, value) => value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value);
+          restore(KEYS.securityConfig, previous.config);
+          restore(KEYS.journals, previous.journals);
+          restore(KEYS.encryptedJournals, previous.encryptedJournals);
+          restore(KEYS.weather, previous.weather);
+          restore(KEYS.encryptedWeather, previous.encryptedWeather);
+          throw writeError;
+        }
+
+        sessionDekBytes = dekBytes;
+        sessionJournalsCache = existingPlainEntries;
+        sessionWeatherCache = existingWeather;
+        sessionRecoveryKeyPlain = recoveryKey;
+
+        document.getElementById('new-pin-input').value = '';
+        document.getElementById('confirm-pin-input').value = '';
+        document.getElementById('ack-pros-cons-checkbox').checked = false;
+        document.getElementById('confirm-saved-key-checkbox').checked = false;
+        document.getElementById('generated-recovery-key-text').textContent = recoveryKey;
+
+        resetIdleTimer();
+        syncJournalLockUI();
+        showToast('Encryption enabled. Please save your Recovery Key below.');
+      } catch {
+        showToast('Unable to enable encryption in this browser context.');
+      }
+    });
+
+    document.getElementById('copy-recovery-key-btn').addEventListener('click', async () => {
+      const keyVal = sessionRecoveryKeyPlain || document.getElementById('generated-recovery-key-text').textContent;
+      if (!keyVal) return;
+      try {
+        await navigator.clipboard.writeText(keyVal);
+        showToast('Recovery Key copied to clipboard.');
+      } catch {
+        showToast('Please copy the Recovery Key shown in the box.');
+      }
+    });
+
+    document.getElementById('download-recovery-key-btn').addEventListener('click', () => {
+      const keyVal = sessionRecoveryKeyPlain || document.getElementById('generated-recovery-key-text').textContent;
+      if (!keyVal) return;
+      const noteText = [
+        'CALMIGO — Journal Recovery Key',
+        'Generated: ' + new Date().toLocaleString(),
+        '',
+        'Recovery Key: ' + keyVal,
+        '',
+        'Keep this key in a safe, private place.',
+        'If you forget your 4-digit PIN, you can use this Recovery Key to unlock',
+        'your encrypted journal and set a new PIN. If you lose both your PIN and',
+        'this Recovery Key, encrypted entries cannot be recovered.'
+      ].join('\n');
+      const blob = new Blob([noteText], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `calmigo-recovery-key-${new Date().toISOString().slice(0, 10)}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Recovery Key saved as a .txt file.');
+    });
+
+    document.getElementById('finish-recovery-setup-btn').addEventListener('click', () => {
+      const confirmedSaved = document.getElementById('confirm-saved-key-checkbox').checked;
+      if (!confirmedSaved) {
+        showToast('Please check the box confirming you have saved your Recovery Key.');
+        return;
+      }
+      sessionRecoveryKeyPlain = null;
+      syncJournalLockUI();
+      showToast('Your journal is now protected with PIN + Recovery Key.');
+    });
+
+    // View Recovery Key again after verifying PIN
+    document.getElementById('view-recovery-key-btn').addEventListener('click', async () => {
+      const cfg = getSecurityConfig();
+      if (!cfg || !cfg.wrappedByRecovery) return;
+      const pinCheck = prompt('Enter your current 4-digit PIN to generate a NEW Recovery Key. Your old Recovery Key will stop working:');
+      if (pinCheck === null) return;
+      try {
+        // Verify PIN can unlock DEK. This creates a new key; it cannot reveal the old one.
+        await decryptWithWrappingKey(pinCheck.trim(), cfg.wrappedByPin, true);
+        // Note: Recovery Key itself is wrapped with recovery secret, so we generate a fresh recovery wrap or guide user
+        const freshRecoveryKey = generateRecoveryKey();
+        const dekBytes = await decryptWithWrappingKey(pinCheck.trim(), cfg.wrappedByPin, true);
+        const rewrappedRecovery = await encryptWithWrappingKey(freshRecoveryKey, dekBytes);
+        saveJSON(KEYS.securityConfig, {
+          ...cfg,
+          wrappedByRecovery: rewrappedRecovery,
+          updatedAt: new Date().toISOString()
+        });
+        sessionRecoveryKeyPlain = freshRecoveryKey;
+        document.getElementById('generated-recovery-key-text').textContent = freshRecoveryKey;
+        document.getElementById('confirm-saved-key-checkbox').checked = false;
+        syncJournalLockUI();
+        showToast('New Recovery Key generated. The previous key no longer works. Save this new key now.');
+      } catch {
+        showToast('Incorrect PIN. Could not display Recovery Key.');
+      }
+    });
+
+    // Auto-Lock Interval Selector
+    document.getElementById('auto-lock-select').addEventListener('change', (e) => {
+      const cfg = getSecurityConfig();
+      if (!cfg) return;
+      const mins = Number(e.target.value);
+      saveJSON(KEYS.securityConfig, { ...cfg, autoLockMinutes: mins });
+      resetIdleTimer();
+      showToast(mins > 0 ? `Auto-lock set to ${mins} ${mins === 1 ? 'minute' : 'minutes'}.` : 'Auto-lock set to manual only.');
+    });
+
+    document.getElementById('lock-on-background').addEventListener('change', (e) => {
+      const cfg = getSecurityConfig();
+      if (!cfg) return;
+      saveJSON(KEYS.securityConfig, { ...cfg, lockOnBackground: e.target.checked });
+      showToast(e.target.checked ? 'Immediate background lock enabled.' : 'Immediate background lock disabled.');
+    });
+
+    // Manual Lock Buttons
+    document.getElementById('lock-journal-now-btn').addEventListener('click', () => lockJournalNow());
+    document.getElementById('settings-lock-now-btn').addEventListener('click', () => {
+      settingsModal.classList.remove('open');
+      switchTab('view-journal');
+      lockJournalNow();
+    });
+
+    // Turn Off PIN Lock & Unencrypt Journal
+    document.getElementById('remove-pin-btn').addEventListener('click', async () => {
+      const cfg = getSecurityConfig();
+      if (!cfg || !cfg.wrappedByPin) return;
+      const currentPin = prompt('Enter your current 4-digit PIN to turn off PIN lock and return entries to standard local mode:');
+      if (currentPin === null) return;
+
+      try {
+        const dekBytes = await decryptWithWrappingKey(currentPin.trim(), cfg.wrappedByPin, true);
+        const encBundle = loadJSON(KEYS.encryptedJournals, null);
+        const plainEntries = encBundle ? await decryptJournalsWithDek(encBundle, dekBytes) : [];
+        const weatherBundle = loadJSON(KEYS.encryptedWeather, null);
+        const plainWeather = weatherBundle ? await decryptJournalsWithDek(weatherBundle, dekBytes) : loadJSON(KEYS.weather, []);
+
+        saveJSON(KEYS.journals, plainEntries);
+        saveJSON(KEYS.weather, plainWeather);
+        localStorage.removeItem(KEYS.encryptedJournals);
+        localStorage.removeItem(KEYS.encryptedWeather);
+        localStorage.removeItem(KEYS.securityConfig);
+        clearSensitiveSessionMemory();
+        clearTimeout(idleTimerId);
+        idleTimerId = null;
+
+        syncJournalLockUI();
+        renderJournals();
+        showToast('PIN lock turned off. Entries are now in standard local mode.');
+      } catch {
+        showToast('Incorrect PIN. PIN lock remains active.');
+      }
+    });
+
+    // Navigation Tabs
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const views = document.querySelectorAll('.view');
+    function switchTab(targetId) {
+      const targetView = document.getElementById(targetId);
+      if (!targetView) return;
+      tabButtons.forEach(btn => {
+        const active = btn.dataset.target === targetId;
+        btn.classList.toggle('active', active);
+        if (active) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+      });
+      views.forEach(v => v.classList.toggle('active', v.id === targetId));
+      if (targetId === 'view-journal') {
+        syncJournalLockUI();
+        if (isEncryptionActive() && !isJournalCurrentlyUnlocked()) {
+          const pinInput = document.getElementById('unlock-pin-input');
+          if (pinInput) setTimeout(() => pinInput.focus(), 60);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    tabButtons.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.target)));
+
+    document.querySelectorAll('[data-go]').forEach(button => {
+      button.addEventListener('click', () => {
+        const targetId = button.dataset.go;
+        const targetView = document.getElementById(targetId);
+        if (!targetView || !targetView.classList.contains('view')) {
+          showToast('This section is not available yet.');
+          return;
+        }
+        switchTab(targetId);
+      });
+    });
+
+    // Sacred Spaces Optional Toggle
+    const sacredTab = document.getElementById('tab-sacred');
+    const toggleSacredCheckbox = document.getElementById('toggle-sacred');
+    function applySacredPreference() {
+      const enabled = localStorage.getItem(KEYS.sacred) === 'true';
+      toggleSacredCheckbox.checked = enabled;
+      sacredTab.classList.toggle('hidden', !enabled);
+    }
+    toggleSacredCheckbox.addEventListener('change', (e) => {
+      localStorage.setItem(KEYS.sacred, String(e.target.checked));
+      applySacredPreference();
+      if (!e.target.checked && document.getElementById('view-sacred').classList.contains('active')) {
+        switchTab('view-journal');
+      }
+    });
+    applySacredPreference();
+
+    // Daily Reflection Prompts
+    const prompts = [
+      "What has been weighing on your mind today?",
+      "What is something you wish someone understood about you?",
+      "What did you do today that you're quietly proud of?",
+      "Where in your body are you holding tension right now?",
+      "What is one thing you can give yourself permission to let go of tonight?"
+    ];
+    let promptIndex = new Date().getDate() % prompts.length;
+    const promptTextEl = document.getElementById('daily-prompt-text');
+    promptTextEl.textContent = prompts[promptIndex];
+
+    document.getElementById('new-prompt-btn').addEventListener('click', () => {
+      promptIndex = (promptIndex + 1) % prompts.length;
+      promptTextEl.textContent = prompts[promptIndex];
+    });
+
+    // Journal Modes & Composer
+    let currentMode = 'Daily Journal';
+    const modePills = document.querySelectorAll('#journal-modes .mode-pill');
+    const compStandard = document.getElementById('composer-standard');
+    const compGratitude = document.getElementById('composer-gratitude');
+    const compThought = document.getElementById('composer-thought');
+    const standardLabel = document.getElementById('standard-label');
+
+    function setJournalMode(mode) {
+      currentMode = mode;
+      modePills.forEach(p => p.classList.toggle('active', p.dataset.mode === mode));
+      compStandard.style.display = (mode === 'Daily Journal' || mode === 'Private Note') ? 'block' : 'none';
+      compGratitude.style.display = mode === 'Gratitude Journal' ? 'block' : 'none';
+      compThought.style.display = mode === 'Thought Reflection' ? 'block' : 'none';
+      standardLabel.textContent = mode === 'Private Note'
+        ? 'Private note — unstructured thoughts, just for you'
+        : 'Free writing — let your thoughts land gently';
+    }
+    modePills.forEach(pill => pill.addEventListener('click', () => {
+      setJournalMode(pill.dataset.mode);
+      if (pill.dataset.mode === 'Gratitude Journal') {
+        document.getElementById('composer-gratitude').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else if (pill.dataset.mode === 'Thought Reflection') {
+        document.getElementById('composer-thought').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        document.getElementById('composer-standard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }));
+
+    document.getElementById('use-prompt-btn').addEventListener('click', () => {
+      setJournalMode('Daily Journal');
+      const textarea = document.getElementById('journal-text');
+      textarea.value = `Prompt: "${prompts[promptIndex]}"\n\n`;
+      textarea.focus();
+    });
+
+    document.getElementById('sacred-journal-btn').addEventListener('click', () => {
+      switchTab('view-journal');
+      if (isJournalCurrentlyUnlocked()) {
+        setJournalMode('Daily Journal');
+        const textarea = document.getElementById('journal-text');
+        textarea.value = 'Sacred Reflection (Matthew 11:28):\nWhat burden am I ready to lay down today?\n\n';
+        textarea.focus();
+      }
+    });
+
+    // Emotion Tags
+    const selectedEmotions = new Set();
+    document.querySelectorAll('#emotion-tags .tag-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const em = btn.dataset.emotion;
+        if (selectedEmotions.has(em)) {
+          selectedEmotions.delete(em);
+          btn.classList.remove('active');
+        } else {
+          selectedEmotions.add(em);
+          btn.classList.add('active');
+        }
+      });
+    });
+
+    // Crisis Keyword Gentle Intercept (Safety Guardrail)
+    const crisisPattern = /(suicide|kill myself|end my life|want to die|self[- ]?harm|hurt myself|magpakamatay)/i;
+    function checkCrisisSafety(text) {
+      if (crisisPattern.test(text)) {
+        document.getElementById('support-modal').classList.add('open');
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    // Save, Edit & Render Journal Entries
+    function renderJournals() {
+      if (isEncryptionActive() && !isJournalCurrentlyUnlocked()) return;
+      const entries = getActiveJournals();
+      const listEl = document.getElementById('journal-list');
+      document.getElementById('journal-count').textContent = `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}`;
+
+      if (!entries.length) {
+        listEl.innerHTML = '<p style="font-size:0.86rem; margin:0;">Your journal is quiet right now. Whenever you\'re ready, your first note will appear here.</p>';
+        return;
+      }
+
+      listEl.innerHTML = entries.map(item => {
+        const isEditing = String(item.id) === String(editingEntryId);
+
+        if (isEditing) {
+          const itemEmotions = new Set(item.emotions || []);
+          const editTagsHtml = ALL_EMOTIONS.map(em => `
+            <button type="button" class="tag-btn ${itemEmotions.has(em) ? 'active' : ''}" data-edit-emotion="${em}" onclick="this.classList.toggle('active')">${em}</button>
+          `).join('');
+
+          return `
+            <div class="entry-item" id="entry-item-${escapeHTML(item.id)}">
+              <div class="entry-meta">
+                <span><strong>Editing • ${escapeHTML(item.mode)}</strong> • ${escapeHTML(item.date)}</span>
+              </div>
+              <div class="edit-box">
+                <label class="field-label" style="font-size:0.72rem;">Update emotions:</label>
+                <div class="edit-tags" id="edit-tags-${escapeHTML(item.id)}">${editTagsHtml}</div>
+                <label class="field-label" style="font-size:0.72rem;">Update reflection:</label>
+                <textarea id="edit-textarea-${escapeHTML(item.id)}" rows="4">${escapeHTML(item.content)}</textarea>
+                <div style="display:flex; justify-content:flex-end; gap:8px;">
+                  <button type="button" class="btn-secondary" onclick="cancelEditJournal()" style="padding:6px 14px; font-size:0.76rem;">Cancel</button>
+                  <button type="button" class="btn-primary" onclick="saveEditedJournal('${escapeHTML(item.id)}')" style="padding:6px 16px; font-size:0.76rem;">Save Changes</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const tagsHtml = item.emotions && item.emotions.length
+          ? `<div style="margin-bottom:6px;">${item.emotions.map(e => `<span class="badge" style="margin-right:4px;">${escapeHTML(e)}</span>`).join('')}</div>`
+          : '';
+        const editedBadge = item.editedAt ? ` <span style="opacity:0.75;">(edited)</span>` : '';
+
+        return `
+          <div class="entry-item">
+            <div class="entry-meta">
+              <span><strong>${escapeHTML(item.mode)}</strong> • ${escapeHTML(item.date)}${editedBadge}</span>
+              <div class="entry-actions">
+                <button type="button" class="pill-btn" onclick="startEditJournal('${escapeHTML(item.id)}')" style="padding:2px 9px; font-size:0.68rem;">Edit</button>
+                <button type="button" class="pill-btn danger" onclick="deleteJournal('${escapeHTML(item.id)}')" style="padding:2px 9px; font-size:0.68rem;">Remove</button>
+              </div>
+            </div>
+            ${tagsHtml}
+            <p style="white-space:pre-line; color:#1D331B; font-size:0.9rem; margin:0;">${escapeHTML(item.content)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.startEditJournal = (id) => {
+      editingEntryId = String(id);
+      renderJournals();
+      const ta = document.getElementById(`edit-textarea-${id}`);
+      if (ta) {
+        ta.focus();
+        ta.setSelectionRange(ta.value.length, ta.value.length);
+      }
+    };
+
+    window.cancelEditJournal = () => {
+      editingEntryId = null;
+      renderJournals();
+    };
+
+    window.saveEditedJournal = async (id) => {
+      const ta = document.getElementById(`edit-textarea-${id}`);
+      if (!ta) return;
+      const updatedContent = ta.value.trim();
+      if (!updatedContent) {
+        showToast('Entry cannot be empty. Use Remove if you want to delete it.');
+        return;
+      }
+
+      checkCrisisSafety(updatedContent);
+
+      const tagContainer = document.getElementById(`edit-tags-${id}`);
+      const updatedEmotions = tagContainer
+        ? Array.from(tagContainer.querySelectorAll('.tag-btn.active')).map(b => b.dataset.editEmotion)
+        : [];
+
+      const updatedList = getActiveJournals().map(item => {
+        if (String(item.id) === String(id)) {
+          return {
+            ...item,
+            content: updatedContent,
+            emotions: updatedEmotions,
+            editedAt: new Date().toISOString()
+          };
+        }
+        return item;
+      });
+
+      try {
+        await persistJournals(updatedList);
+        editingEntryId = null;
+        renderJournals();
+        showToast('Your changes have been saved.');
+      } catch {
+        showToast('Unable to save changes right now.');
+      }
+    };
+
+    window.deleteJournal = async (id) => {
+      if (!confirm('Remove this journal entry? This cannot be undone.')) return;
+      const updated = getActiveJournals().filter(e => String(e.id) !== String(id));
+      if (String(editingEntryId) === String(id)) editingEntryId = null;
+      try {
+        await persistJournals(updated);
+        renderJournals();
+        showToast('Entry removed.');
+      } catch {
+        showToast('Unable to remove entry right now.');
+      }
+    };
+
+    document.getElementById('save-journal-btn').addEventListener('click', async () => {
+      let content = '';
+      if (currentMode === 'Gratitude Journal') {
+        const g1 = document.getElementById('gratitude-1').value.trim();
+        const g2 = document.getElementById('gratitude-2').value.trim();
+        const g3 = document.getElementById('gratitude-3').value.trim();
+        content = [g1 && `1. ${g1}`, g2 && `2. ${g2}`, g3 && `3. ${g3}`].filter(Boolean).join('\n');
+        document.getElementById('gratitude-1').value = '';
+        document.getElementById('gratitude-2').value = '';
+        document.getElementById('gratitude-3').value = '';
+      } else if (currentMode === 'Thought Reflection') {
+        const ev = document.getElementById('thought-event').value.trim();
+        const th = document.getElementById('thought-mind').value.trim();
+        const fe = document.getElementById('thought-feel').value.trim();
+        content = [
+          ev && `What happened: ${ev}`,
+          th && `What I thought: ${th}`,
+          fe && `What I felt: ${fe}`
+        ].filter(Boolean).join('\n');
+        document.getElementById('thought-event').value = '';
+        document.getElementById('thought-mind').value = '';
+        document.getElementById('thought-feel').value = '';
+      } else {
+        content = document.getElementById('journal-text').value.trim();
+        document.getElementById('journal-text').value = '';
+      }
+
+      if (!content) {
+        showToast('Write a brief thought first before saving.');
+        return;
+      }
+
+      checkCrisisSafety(content);
+
+      const entries = [...getActiveJournals()];
+      entries.unshift({
+        id: String(Date.now()),
+        mode: currentMode,
+        emotions: Array.from(selectedEmotions),
+        content,
+        date: new Date().toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+      });
+
+      try {
+        await persistJournals(entries);
+        selectedEmotions.clear();
+        document.querySelectorAll('#emotion-tags .tag-btn').forEach(b => b.classList.remove('active'));
+        editingEntryId = null;
+        renderJournals();
+        showToast(isEncryptionActive() ? 'Reflection encrypted and saved to your device.' : 'Reflection saved to your device.');
+      } catch {
+        showToast('Unable to save this reflection. Your browser storage may be full.');
+      }
+    });
+
+    // Emotional Weather: select -> optional note -> record -> Calmness
+    let selectedWeather = null;
+    const welcomeWeatherBtns = document.querySelectorAll('.weather-choice');
+    const weatherConfirmation = document.getElementById('weather-confirmation');
+    const weatherNoteInput = document.getElementById('welcome-weather-note');
+
+    welcomeWeatherBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        welcomeWeatherBtns.forEach(item => item.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedWeather = { weather: btn.dataset.weather, emoji: btn.dataset.emoji };
+        document.getElementById('selected-weather-emoji').textContent = selectedWeather.emoji;
+        document.getElementById('selected-weather-name').textContent = selectedWeather.weather;
+        weatherConfirmation.classList.add('visible');
+        weatherConfirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+
+    document.getElementById('record-welcome-weather').addEventListener('click', async () => {
+      if (!selectedWeather) { showToast('Choose your inner weather first.'); return; }
+      const note = weatherNoteInput.value.trim();
+      checkCrisisSafety(note);
+      if (isEncryptionActive() && !isJournalCurrentlyUnlocked()) { showToast('Unlock your Journal first to save your encrypted Emotional Weather records.'); return; }
+      const logs = getActiveWeather();
+      const now = new Date();
+      const todayKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      const filtered = logs.filter(item => item.dayKey !== todayKey);
+      filtered.unshift({
+        dayKey: todayKey,
+        label: now.toLocaleDateString('en-PH', { month:'short', day:'numeric' }),
+        weather: selectedWeather.weather,
+        emoji: selectedWeather.emoji,
+        note,
+        recordedAt: now.toISOString()
+      });
+      try {
+        await persistWeather(filtered.slice(0,365));
+        weatherNoteInput.value = '';
+        renderWeather();
+        showToast("Today's emotional weather has been saved on this device.");
+        switchTab('view-emotions');
+      } catch {
+        showToast('Unable to save this check-in. Your browser storage may be full.');
+      }
+    });
+
+    document.getElementById('new-weather-checkin').addEventListener('click', () => {
+      selectedWeather = null;
+      welcomeWeatherBtns.forEach(btn => btn.classList.remove('selected'));
+      weatherConfirmation.classList.remove('visible');
+      weatherNoteInput.value = '';
+      switchTab('view-weather-start');
+    });
+
+    function renderWeather() {
+      if (isEncryptionActive() && !isJournalCurrentlyUnlocked()) {
+        document.getElementById('current-weather-title').textContent = 'Emotional Weather is locked';
+        document.getElementById('current-weather-note').textContent = 'Unlock your Journal to view your private check-ins.';
+        document.getElementById('weather-history-grid').innerHTML = '';
+        document.getElementById('weather-log-list').innerHTML = '';
+        document.getElementById('weather-insight-text').textContent = 'Your Emotional Weather records are protected while your Journal is locked.';
+        return;
+      }
+      const logs = getActiveWeather();
+      const grid = document.getElementById('weather-history-grid');
+      const logList = document.getElementById('weather-log-list');
+      const insightEl = document.getElementById('weather-insight-text');
+      const currentTitle = document.getElementById('current-weather-title');
+      const currentNote = document.getElementById('current-weather-note');
+      const today = new Date();
+      const todayKey = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+      const todayLog = logs.find(item => item.dayKey === todayKey);
+      if (currentTitle && currentNote) {
+        currentTitle.textContent = todayLog ? `${todayLog.emoji || ''} ${todayLog.weather}` : 'No check-in recorded yet';
+        currentNote.textContent = todayLog ? (todayLog.note || "You did not add a note to today's check-in.") : 'Your recorded weather and optional note will appear here.';
+      }
+
+      const recent = logs.slice(0, 14);
+      if (!recent.length) {
+        grid.innerHTML = '<p style="grid-column:1/-1; font-size:0.84rem; margin:0;">No weather check-ins yet. Choose how your inner sky feels above.</p>';
+        logList.innerHTML = '';
+        insightEl.textContent = 'Log your emotional weather over a few days to gently observe your patterns here.';
+        return;
+      }
+
+      grid.innerHTML = recent.map(item => `
+        <div class="day-box" title="${escapeHTML(item.weather + (item.note ? ': ' + item.note : ''))}">
+          <small>${escapeHTML(item.label)}</small>
+          <span>${escapeHTML(item.emoji || '')}</span>
+        </div>
+      `).join('');
+
+      logList.innerHTML = recent.map(item => `
+        <article class="weather-log-item">
+          <div class="weather-log-head">
+            <span aria-hidden="true">${escapeHTML(item.emoji || '')}</span>
+            <span>${escapeHTML(item.label || item.dayKey || '')}</span>
+            <span>· ${escapeHTML(item.weather || '')}</span>
+          </div>
+          <p class="weather-log-note">${item.note ? escapeHTML(item.note) : '<em>No note added for this check-in.</em>'}</p>
+        </article>
+      `).join('');
+
+      const heavyCount = recent.filter(r => ['Rainy', 'Stormy', 'Foggy'].includes(r.weather)).length;
+      if (heavyCount >= 3) {
+        insightEl.textContent = `You've noticed several rainy, stormy, or foggy days recently. Be gentle with yourself—you might enjoy a grounding pause in Calm Moments or reaching out to someone you trust.`;
+      } else {
+        insightEl.textContent = `You've checked in ${recent.length} ${recent.length === 1 ? 'time' : 'times'} recently. Noticing your inner weather without judging it is already a meaningful step in self-awareness.`;
+      }
+    }
+
+    // Calm Moments Filters & Breathing Timer
+    document.querySelectorAll('#calm-filters .mode-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#calm-filters .mode-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const need = pill.dataset.need;
+        document.querySelectorAll('#view-pause .card[data-category]').forEach(card => {
+          card.style.display = (need === 'all' || card.dataset.category.includes(need)) ? 'block' : 'none';
+        });
+      });
+    });
+
+    let breathTimer = null;
+    const breathCircle = document.getElementById('breath-circle');
+    const breathInstr = document.getElementById('breath-instruction');
+    const breathBtn = document.getElementById('breath-toggle-btn');
+
+    function stopBreathing() {
+      clearTimeout(breathTimer);
+      breathTimer = null;
+      breathCircle.className = 'breath-circle';
+      breathCircle.textContent = 'Ready';
+      breathInstr.textContent = 'Take your time. Press start whenever you want another round.';
+      breathBtn.textContent = 'Start Breathing';
+    }
+
+    function runBreathCycle() {
+      breathCircle.className = 'breath-circle expand';
+      breathCircle.textContent = 'Inhale (4s)';
+      breathInstr.textContent = 'Breathe in gently through your nose...';
+
+      breathTimer = setTimeout(() => {
+        breathCircle.className = 'breath-circle hold';
+        breathCircle.textContent = 'Hold (4s)';
+        breathInstr.textContent = 'Hold softly without tension...';
+
+        breathTimer = setTimeout(() => {
+          breathCircle.className = 'breath-circle shrink';
+          breathCircle.textContent = 'Exhale (6s)';
+          breathInstr.textContent = 'Let the breath go slowly and drop your shoulders...';
+
+          breathTimer = setTimeout(() => {
+            if (breathTimer) runBreathCycle();
+          }, 6000);
+        }, 4000);
+      }, 4000);
+    }
+
+    breathBtn.addEventListener('click', () => {
+      if (breathTimer) {
+        stopBreathing();
+      } else {
+        breathBtn.textContent = 'Pause';
+        runBreathCycle();
+      }
+    });
+
+    // Quiet Stories Data (TCC Content)
+    const stories = [
+      {
+        title: "Empty Cup",
+        story: "A weary traveler came seeking answers, talking endlessly about everything he already knew. His host began pouring tea into the traveler's cup—and kept pouring even after it overflowed. 'Stop!' the traveler cried. 'The cup is full; no more can go in.' The host smiled gently: 'Like this cup, your mind is crowded with noise. Before you can receive peace, we must first make a little room.'",
+        reflection: "When our minds are packed with worry, expectations, and old hurt, even gentle encouragement feels hard to absorb.",
+        insight: "Cognitive overload reduces emotional flexibility. Creating space—through slowing down or naming what we carry—helps the nervous system settle before problem-solving.",
+        question: "What is one expectation or worry crowding your cup today that you can set down for an hour?",
+        exercise: "Close your eyes for 30 seconds and imagine setting a heavy bag down beside your chair. You don't have to carry it while resting."
+      },
+      {
+        title: "Two Wolves",
+        story: "An elder told a young person about a quiet struggle happening inside every human heart—between two wolves. One is driven by fear, bitterness, pride, and harsh self-judgment. The other is shaped by patience, compassion, humility, and quiet hope. 'Which one wins?' the youth asked. The elder replied, 'The one you feed.'",
+        reflection: "Having difficult emotions does not make you a bad or broken person. What shapes us over time is where we place our daily attention and care.",
+        insight: "Neuroplasticity and habit loops show that repeated self-criticism strengthens distress pathways, while practicing self-compassion gradually builds emotional resilience.",
+        question: "Which 'wolf' has been getting more attention in your inner self-talk lately?",
+        exercise: "Write one sentence in My Journal speaking to yourself the way you would comfort a close friend."
+      },
+      {
+        title: "Empty Hands",
+        story: "A child held tightly onto a small, sharp stone, afraid that opening his fingers meant losing everything he had. Because his fist stayed closed, he could not receive the warm bread offered to him. Only when he dared to open his hands did he realize letting go was not loss—it was readiness.",
+        reflection: "Sometimes we cling to control, resentment, or overthinking because it feels familiar, even when it hurts our hands.",
+        insight: "Psychological acceptance is not passive resignation; it is releasing rigid control over what we cannot change so we have energy for healthy choices.",
+        question: "What are you holding onto tightly right now out of fear?",
+        exercise: "Literally clench both fists for 5 seconds, then slowly open your palms face-up on your lap and notice the release of tension."
+      }
+    ];
+
+    const storyTeasers = {
+      "Empty Cup": "When your mind feels crowded and even kind words are hard to receive.",
+      "Two Wolves": "A gentle look at the voice you keep feeding inside yourself.",
+      "Empty Hands": "For moments when holding on feels safer than letting go."
+    };
+
+    document.getElementById('stories-container').innerHTML = stories.map((s, index) => `
+      <article class="card story-card">
+        <details>
+          <summary>
+            <span class="badge">Story ${index + 1} · A quiet read</span>
+            <div class="story-title-row">
+              <h2>${escapeHTML(s.title)}</h2>
+              <span aria-hidden="true">⌄</span>
+            </div>
+            <p class="story-teaser">${escapeHTML(storyTeasers[s.title] || 'A short story and a moment for reflection.')}</p>
+            <span class="read-label" aria-hidden="true"></span>
+          </summary>
+          <div class="story-content">
+            <div class="story-block">
+              <h4>1. The Story</h4>
+              <p style="color:#1D331B; font-size:0.94rem; margin:0;">${escapeHTML(s.story)}</p>
+            </div>
+            <div class="story-block">
+              <h4>2. Reflection</h4>
+              <p style="margin:0; font-size:0.9rem;">${escapeHTML(s.reflection)}</p>
+            </div>
+            <div class="story-block">
+              <h4>3. Psychological Insight</h4>
+              <p style="margin:0; font-size:0.9rem;">${escapeHTML(s.insight)}</p>
+            </div>
+            <div class="story-block">
+              <h4>4. Reflection Question</h4>
+              <p class="serif" style="color:#1D331B; font-size:1.05rem; margin:0;">“${escapeHTML(s.question)}”</p>
+            </div>
+            <div class="story-block">
+              <h4>5. Simple Exercise</h4>
+              <p style="margin:0; font-size:0.9rem; color:#1D331B;"><strong>Try this:</strong> ${escapeHTML(s.exercise)}</p>
+            </div>
+            <button class="btn-secondary" type="button" data-story-journal>Take this thought to My Journal →</button>
+          </div>
+        </details>
+      </article>
+    `).join('');
+
+    document.querySelectorAll('#stories-container [data-story-journal]').forEach(button => {
+      button.addEventListener('click', () => switchTab('view-journal'));
+    });
+
+    // Modals (Urgent Support, Settings, Restore Preview)
+    const supportModal = document.getElementById('support-modal');
+    const settingsModal = document.getElementById('settings-modal');
+    const restorePreviewModal = document.getElementById('restore-preview-modal');
+
+    document.getElementById('close-support-btn').addEventListener('click', () => supportModal.classList.remove('open'));
+    document.getElementById('open-settings-btn').addEventListener('click', () => {
+      syncJournalLockUI();
+      settingsModal.classList.add('open');
+    });
+    document.getElementById('close-settings-btn').addEventListener('click', () => settingsModal.classList.remove('open'));
+
+    [supportModal, settingsModal, restorePreviewModal].forEach(modal => {
+      modal.addEventListener('click', event => {
+        if (event.target === modal) modal.classList.remove('open');
+      });
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        supportModal.classList.remove('open');
+        settingsModal.classList.remove('open');
+        restorePreviewModal.classList.remove('open');
+      }
+    });
+
+    // Backup helpers: standard JSON is readable; encrypted backup is password-protected.
+    function buildBackupPayload() {
+      if (isEncryptionActive() && !isJournalCurrentlyUnlocked()) throw new Error('Unlock your Journal before creating a backup.');
+      return {
+        app: 'CALMIGO', schemaVersion: 4, exportedAt: new Date().toISOString(),
+        sacredEnabled: localStorage.getItem(KEYS.sacred) === 'true',
+        journals: getActiveJournals(), weather: getActiveWeather()
+      };
+    }
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob); const a = document.createElement('a');
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    document.getElementById('export-data-btn').addEventListener('click', () => {
+      try {
+        const payload = buildBackupPayload();
+        const filename = `calmigo-standard-backup-${new Date().toISOString().slice(0,10)}.json`;
+        downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), filename);
+        showToast('Standard backup downloaded. Reminder: this file is readable by anyone who obtains it.');
+      } catch (err) { showToast(err.message || 'Unable to create backup.'); }
+    });
+    document.getElementById('export-encrypted-backup-btn').addEventListener('click', async () => {
+      try {
+        const payload = buildBackupPayload();
+        const password = prompt('Create a strong password for this encrypted backup (use at least 12 characters). Do not use your 4-digit PIN.');
+        if (password === null) return;
+        if (password.length < 12) { showToast('Please use a backup password with at least 12 characters.'); return; }
+        const confirmPassword = prompt('Enter the encrypted backup password one more time to confirm it:');
+        if (confirmPassword === null) return;
+        if (password !== confirmPassword) { showToast('The passwords do not match. No backup was created.'); return; }
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await deriveWrappingKey(password, salt);
+        const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(payload)));
+        const envelope = { app: 'CALMIGO_ENCRYPTED_BACKUP', schemaVersion: 1, kdf: 'PBKDF2-SHA-256', iterations: PBKDF2_ITERATIONS, salt: bytesToBase64(salt), iv: bytesToBase64(iv), ciphertext: bytesToBase64(new Uint8Array(cipher)) };
+        const filename = `calmigo-encrypted-backup-${new Date().toISOString().slice(0,10)}.json`;
+        downloadBlob(new Blob([JSON.stringify(envelope, null, 2)], { type: 'application/json' }), filename);
+        showToast('Encrypted backup downloaded. Keep its password safe; it cannot be recovered for you.');
+      } catch (err) { showToast(err.message || 'Unable to create encrypted backup.'); }
+    });
+
+    // Staged Backup Validation, Preview & Atomic Restore
+    let pendingRestoreBundle = null;
+    const restoreFileInput = document.getElementById('restore-file-input');
+
+    function validateAndSanitizeBackup(rawText) {
+      let parsed;
+      try {
+        parsed = JSON.parse(rawText);
+      } catch {
+        throw new Error('This file is not valid JSON.');
+      }
+
+      if (!parsed || typeof parsed !== 'object') {
+        throw new Error('Unrecognized backup structure.');
+      }
+
+      const rawJournals = Array.isArray(parsed.journals)
+        ? parsed.journals
+        : (Array.isArray(parsed) ? parsed : null);
+      const rawWeather = Array.isArray(parsed.weather) ? parsed.weather : [];
+
+      if (!rawJournals && !Array.isArray(parsed.weather)) {
+        throw new Error('This file does not contain Calmigo journal or weather backup data.');
+      }
+
+      const validJournals = [];
+      if (Array.isArray(rawJournals)) {
+        rawJournals.forEach((item, idx) => {
+          if (item && typeof item === 'object' && typeof item.content === 'string' && item.content.trim().length > 0) {
+            validJournals.push({
+              id: String(item.id || `${Date.now()}_${idx}`),
+              mode: typeof item.mode === 'string' && item.mode.trim() ? item.mode.trim() : 'Daily Journal',
+              emotions: Array.isArray(item.emotions) ? item.emotions.filter(e => typeof e === 'string') : [],
+              content: item.content,
+              date: typeof item.date === 'string' ? item.date : '',
+              ...(typeof item.editedAt === 'string' ? { editedAt: item.editedAt } : {})
+            });
+          }
+        });
+      }
+
+      const validWeather = [];
+      rawWeather.forEach(item => {
+        if (item && typeof item === 'object' && typeof item.dayKey === 'string' && item.dayKey.trim() && typeof item.weather === 'string') {
+          validWeather.push({
+            dayKey: item.dayKey.trim(),
+            label: typeof item.label === 'string' ? item.label : item.dayKey.trim(),
+            weather: item.weather.trim(),
+            emoji: typeof item.emoji === 'string' ? item.emoji : '',
+            note: typeof item.note === 'string' ? item.note : '',
+            recordedAt: typeof item.recordedAt === 'string' ? item.recordedAt : new Date().toISOString()
+          });
+        }
+      });
+
+      if (!validJournals.length && !validWeather.length) {
+        throw new Error('No valid journal reflections or weather logs were found in this backup.');
+      }
+
+      return {
+        exportedAt: typeof parsed.exportedAt === 'string' ? parsed.exportedAt : null,
+        sacredEnabled: typeof parsed.sacredEnabled === 'boolean' ? parsed.sacredEnabled : null,
+        journals: validJournals,
+        weather: validWeather
+      };
+    }
+
+    function openRestorePreview(validated, fileName) {
+      if (isEncryptionActive() && !isJournalCurrentlyUnlocked()) {
+        showToast('Please unlock My Quiet Journal first before restoring reflections.');
+        return;
+      }
+
+      pendingRestoreBundle = validated;
+      const formattedDate = validated.exportedAt && !Number.isNaN(Date.parse(validated.exportedAt))
+        ? new Date(validated.exportedAt).toLocaleString('en-PH', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+        : 'Date not listed';
+
+      document.getElementById('restore-preview-details').innerHTML = `
+        <p><strong>File:</strong> ${escapeHTML(fileName)}</p>
+        <p><strong>Created:</strong> ${escapeHTML(formattedDate)}</p>
+        <p><strong>Journal Entries Found:</strong> ${validated.journals.length}</p>
+        <p><strong>Emotional Weather Logs Found:</strong> ${validated.weather.length}</p>
+        <p><strong>Current Storage Mode:</strong> ${isEncryptionActive() ? 'Encrypted (PIN + Recovery Key)' : 'Standard Local Mode'}</p>
+      `;
+
+      document.getElementById('restore-strategy-select').value = 'merge';
+      restorePreviewModal.classList.add('open');
+    }
+
+    document.getElementById('import-data-btn').addEventListener('click', () => {
+      if (isEncryptionActive() && !isJournalCurrentlyUnlocked()) {
+        showToast('Please unlock My Quiet Journal first before restoring reflections.');
+        return;
+      }
+      restoreFileInput.click();
+    });
+
+    restoreFileInput.addEventListener('change', async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          let rawText = String(e.target.result || '');
+          const parsed = JSON.parse(rawText);
+          if (parsed && parsed.app === 'CALMIGO_ENCRYPTED_BACKUP') {
+            const password = prompt('Enter the password used when this encrypted backup was created:');
+            if (password === null) return;
+            const key = await deriveWrappingKey(password, base64ToBytes(parsed.salt));
+            const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: base64ToBytes(parsed.iv) }, key, base64ToBytes(parsed.ciphertext));
+            rawText = new TextDecoder().decode(plain);
+          }
+          const validated = validateAndSanitizeBackup(rawText);
+          openRestorePreview(validated, file.name);
+        } catch (err) {
+          showToast(err && err.name === 'OperationError' ? 'Wrong backup password or damaged encrypted backup. No changes were made.' : (err && err.message ? err.message : 'Unable to read backup file. No changes were made.'));
+        } finally { restoreFileInput.value = ''; }
+      };
+      reader.onerror = () => {
+        showToast('Could not read the selected file. No changes were made.');
+        restoreFileInput.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('cancel-restore-btn').addEventListener('click', () => {
+      pendingRestoreBundle = null;
+      restorePreviewModal.classList.remove('open');
+      showToast('Restore cancelled. Your existing data is unchanged.');
+    });
+
+    document.getElementById('confirm-restore-btn').addEventListener('click', async () => {
+      if (!pendingRestoreBundle) return;
+      const strategy = document.getElementById('restore-strategy-select').value;
+
+      // Build complete next state in memory before writing to storage (atomic safety)
+      let nextJournals = [];
+      let addedJournalsCount = 0;
+
+      if (strategy === 'replace') {
+        nextJournals = [...pendingRestoreBundle.journals].sort((a, b) => Number(b.id) - Number(a.id));
+        addedJournalsCount = nextJournals.length;
+      } else {
+        const existingJournals = getActiveJournals();
+        const existingIds = new Set(existingJournals.map(j => String(j.id)));
+        nextJournals = [...existingJournals];
+        pendingRestoreBundle.journals.forEach(item => {
+          if (!existingIds.has(String(item.id))) {
+            nextJournals.push(item);
+            existingIds.add(String(item.id));
+            addedJournalsCount++;
+          }
+        });
+        nextJournals.sort((a, b) => Number(b.id) - Number(a.id));
+      }
+
+      let nextWeather = [];
+      let addedWeatherCount = 0;
+
+      if (strategy === 'replace') {
+        nextWeather = [...pendingRestoreBundle.weather]
+          .sort((a, b) => b.dayKey.localeCompare(a.dayKey))
+          .slice(0, 365);
+        addedWeatherCount = nextWeather.length;
+      } else {
+        const existingWeather = getActiveWeather();
+        const weatherMap = new Map(existingWeather.map(w => [w.dayKey, w]));
+        pendingRestoreBundle.weather.forEach(item => {
+          if (!weatherMap.has(item.dayKey)) {
+            weatherMap.set(item.dayKey, item);
+            addedWeatherCount++;
+          }
+        });
+        nextWeather = Array.from(weatherMap.values())
+          .sort((a, b) => b.dayKey.localeCompare(a.dayKey))
+          .slice(0, 365);
+      }
+
+      const previousJournals = getActiveJournals();
+      const previousWeather = getActiveWeather();
+      try {
+        await persistJournals(nextJournals);
+        await persistWeather(nextWeather);
+        if (typeof pendingRestoreBundle.sacredEnabled === 'boolean') {
+          localStorage.setItem(KEYS.sacred, String(pendingRestoreBundle.sacredEnabled));
+          applySacredPreference();
+        }
+
+        pendingRestoreBundle = null;
+        editingEntryId = null;
+        restorePreviewModal.classList.remove('open');
+        settingsModal.classList.remove('open');
+        renderJournals();
+        renderWeather();
+
+        const actionWord = strategy === 'replace' ? 'Replaced with' : 'Merged';
+        showToast(`Restore complete (${actionWord}: ${addedJournalsCount} journal ${addedJournalsCount === 1 ? 'entry' : 'entries'}, ${addedWeatherCount} weather ${addedWeatherCount === 1 ? 'log' : 'logs'}).`);
+      } catch {
+        // Best-effort rollback if one of the storage writes fails midway.
+        try {
+          await persistJournals(previousJournals);
+          await persistWeather(previousWeather);
+        } catch (rollbackError) {
+          console.error('Calmigo restore rollback could not complete:', rollbackError);
+        }
+        showToast('Restore could not be completed. Calmigo attempted to keep your previous data. Please check your records before trying again.');
+      }
+    });
+
+
+
+    // Premium Google Drive encrypted backup integration.
+    // Configure this with a Google OAuth 2.0 Web client ID before deployment.
+    const GOOGLE_CLIENT_ID = '927254511016-1urenlc4uvkf1jakes7p58lepulncu17.apps.googleusercontent.com';
+    const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+    const DRIVE_FOLDER_NAME = 'Calmigo Backups';
+    let driveTokenClient = null;
+    let driveAccessToken = null;
+    let driveFolderId = null;
+    const driveStatusEl = document.getElementById('drive-status-text');
+    const driveLastBackupEl = document.getElementById('drive-last-backup-text');
+    const DRIVE_LAST_BACKUP_KEY = 'calmigo_drive_last_backup_v1';
+    if (driveLastBackupEl) { const savedBackupDate = localStorage.getItem(DRIVE_LAST_BACKUP_KEY); driveLastBackupEl.textContent = savedBackupDate ? `Last Backup: ${new Date(savedBackupDate).toLocaleString()}` : 'Last Backup: Not yet created'; }
+    const driveConnectBtn = document.getElementById('drive-connect-btn');
+    const driveBackupBtn = document.getElementById('drive-backup-btn');
+    const driveRestoreBtn = document.getElementById('drive-restore-btn');
+    const driveDisconnectBtn = document.getElementById('drive-disconnect-btn');
+
+    function setDriveConnected(connected, message) {
+      if (driveStatusEl) driveStatusEl.textContent = message || (connected ? 'Connected to Google Drive for this session.' : 'Not connected to Google Drive.');
+      if (driveBackupBtn) driveBackupBtn.disabled = !connected;
+      if (driveRestoreBtn) driveRestoreBtn.disabled = !connected;
+      if (driveDisconnectBtn) driveDisconnectBtn.disabled = !connected;
+    }
+    function getDriveToken() {
+      return new Promise((resolve, reject) => {
+        if (!window.google || !google.accounts || !google.accounts.oauth2) return reject(new Error('Google sign-in library is not ready. Check your internet connection and try again.'));
+        if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID.startsWith('PASTE_')) return reject(new Error('Google Drive is not configured yet. Add your Google OAuth Web Client ID first.'));
+        driveTokenClient = google.accounts.oauth2.initTokenClient({
+          client_id: GOOGLE_CLIENT_ID,
+          scope: DRIVE_SCOPE,
+          callback: (response) => {
+            if (response && response.access_token) { driveAccessToken = response.access_token; setDriveConnected(true, 'Connected to Google Drive for this session.'); resolve(driveAccessToken); }
+            else reject(new Error(response && response.error_description ? response.error_description : 'Google authorization was not completed.'));
+          },
+          error_callback: (error) => reject(new Error(error && error.message ? error.message : 'Google authorization failed.'))
+        });
+        driveTokenClient.requestAccessToken({ prompt: driveAccessToken ? '' : 'consent' });
+      });
+    }
+    async function driveFetch(url, options = {}) {
+      if (!driveAccessToken) await getDriveToken();
+      const headers = new Headers(options.headers || {});
+      headers.set('Authorization', `Bearer ${driveAccessToken}`);
+      const response = await fetch(url, { ...options, headers });
+      if (response.status === 401) { driveAccessToken = null; throw new Error('Google Drive authorization expired. Please connect again.'); }
+      if (!response.ok) throw new Error(`Google Drive request failed (${response.status}).`);
+      return response;
+    }
+    async function ensureDriveFolder() {
+      if (driveFolderId) return driveFolderId;
+      const q = encodeURIComponent(`name='${DRIVE_FOLDER_NAME}' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+      const listResponse = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&pageSize=100`);
+      const listData = await listResponse.json();
+      if (listData.files && listData.files.length) driveFolderId = listData.files[0].id;
+      else {
+        const createResponse = await driveFetch('https://www.googleapis.com/drive/v3/files?fields=id,name', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: DRIVE_FOLDER_NAME, mimeType: 'application/vnd.google-apps.folder' })
+        });
+        const folder = await createResponse.json(); driveFolderId = folder.id;
+      }
+      return driveFolderId;
+    }
+    async function createEncryptedBackupEnvelope() {
+      const payload = buildBackupPayload();
+      const password = prompt('Create a strong password for this encrypted Google Drive backup (at least 12 characters). Do not use your 4-digit PIN.');
+      if (password === null) return null;
+      if (password.length < 12) throw new Error('Please use a backup password with at least 12 characters.');
+      const confirmPassword = prompt('Enter the backup password one more time to confirm it:');
+      if (confirmPassword === null) return null;
+      if (password !== confirmPassword) throw new Error('The passwords do not match. No backup was created.');
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveWrappingKey(password, salt);
+      const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(payload)));
+      return { app: 'CALMIGO_ENCRYPTED_BACKUP', schemaVersion: 1, kdf: 'PBKDF2-SHA-256', iterations: PBKDF2_ITERATIONS, salt: bytesToBase64(salt), iv: bytesToBase64(iv), ciphertext: bytesToBase64(new Uint8Array(cipher)) };
+    }
+    if (driveConnectBtn) driveConnectBtn.addEventListener('click', async () => {
+      try { await getDriveToken(); showToast('Google Drive connected for this session.'); }
+      catch (err) { showToast(err.message || 'Could not connect to Google Drive.'); }
+    });
+    if (driveBackupBtn) driveBackupBtn.addEventListener('click', async () => {
+      try {
+        if (isEncryptionActive() && !isJournalCurrentlyUnlocked()) throw new Error('Unlock your Journal before creating a cloud backup.');
+        const envelope = await createEncryptedBackupEnvelope(); if (!envelope) return;
+        const folderId = await ensureDriveFolder();
+        const filename = `calmigo-drive-backup-${new Date().toISOString().slice(0,10)}.json`;
+        const boundary = 'calmigo_' + crypto.randomUUID();
+        const metadata = { name: filename, mimeType: 'application/json', parents: [folderId] };
+        const body = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(envelope)}\r\n--${boundary}--`;
+        await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,createdTime', {
+          method: 'POST', headers: { 'Content-Type': `multipart/related; boundary=${boundary}` }, body
+        });
+        const backupTime = new Date().toISOString();
+        localStorage.setItem(DRIVE_LAST_BACKUP_KEY, backupTime);
+        if (driveLastBackupEl) driveLastBackupEl.textContent = `Last Backup: ${new Date(backupTime).toLocaleString()}`;
+        showToast('Encrypted backup uploaded to My Drive / Calmigo Backups.');
+        if (driveStatusEl) driveStatusEl.textContent = 'Connected to Google Drive for this session.';
+      } catch (err) { showToast(err.message || 'Google Drive backup failed.'); }
+    });
+    if (driveRestoreBtn) driveRestoreBtn.addEventListener('click', async () => {
+      try {
+        if (isEncryptionActive() && !isJournalCurrentlyUnlocked()) throw new Error('Unlock your Journal before restoring records.');
+        const folderId = await ensureDriveFolder();
+        const q = encodeURIComponent(`'${folderId}' in parents and trashed=false`);
+        const response = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,createdTime)&orderBy=createdTime desc&pageSize=50`);
+        const data = await response.json();
+        if (!data.files || !data.files.length) throw new Error('No Calmigo backups were found in your Google Drive folder.');
+        const choice = prompt('Enter the number of the backup to restore:\n' + data.files.map((f,i) => `${i+1}. ${f.name} (${new Date(f.createdTime).toLocaleString()})`).join('\n'));
+        if (choice === null) return;
+        const index = Number(choice) - 1;
+        if (!Number.isInteger(index) || index < 0 || index >= data.files.length) throw new Error('Please enter a valid backup number.');
+        const fileResponse = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(data.files[index].id)}?alt=media`);
+        const blob = await fileResponse.blob();
+        const file = new File([blob], data.files[index].name, { type: 'application/json' });
+        const transfer = new DataTransfer(); transfer.items.add(file); restoreFileInput.files = transfer.files;
+        restoreFileInput.dispatchEvent(new Event('change', { bubbles: true }));
+      } catch (err) { showToast(err.message || 'Could not restore from Google Drive.'); }
+    });
+    if (driveDisconnectBtn) driveDisconnectBtn.addEventListener('click', () => {
+      if (driveAccessToken && window.google && google.accounts && google.accounts.oauth2) google.accounts.oauth2.revoke(driveAccessToken, () => {});
+      driveAccessToken = null; driveFolderId = null; setDriveConnected(false, 'Disconnected from Google Drive.');
+      showToast('Google Drive disconnected for this session.');
+    });
+
+    // Initial Render
+    syncJournalLockUI();
+    renderJournals();
+    renderWeather();
+  </script>
+</body>
+</html>
