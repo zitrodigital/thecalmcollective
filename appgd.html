@@ -862,7 +862,7 @@
           <button type="button" class="btn-secondary" id="drive-restore-btn" disabled>Restore from Google Drive</button>
           <button type="button" class="btn-secondary" id="drive-disconnect-btn" disabled>Disconnect Google Account</button>
         </div>
-        <p style="font-size:0.7rem;color:var(--muted);margin:10px 0 0;">Setup required: add your Google OAuth Web Client ID to the GOOGLE_CLIENT_ID constant in this file and authorize the deployed GitHub Pages origin in Google Cloud Console. Drive backups are encrypted with a separate backup password.</p>
+        <p style="font-size:0.7rem;color:var(--muted);margin:10px 0 0;">Google Drive access is session-based. Open Calmigo through this site (HTTPS) or a configured localhost development server. The matching origin must be listed under Authorized JavaScript origins in Google Cloud Console. Drive backups are encrypted with a separate backup password.</p>
       </div>
 
       <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
